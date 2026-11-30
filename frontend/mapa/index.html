@@ -15,13 +15,13 @@
     <div class="header-brand">
       <div class="brand-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
       <div>
-        <div class="brand-title">Micro-zonas Climáticas · Bogotá D.C.</div>
-        <div class="brand-sub">Predicción con XGBoost · datos reales de estaciones BME280</div>
+        <div class="brand-title" data-mi="titulo">Micro-zonas Climáticas · Bogotá D.C.</div>
+        <div class="brand-sub" data-mi="subtitulo">Predicción con XGBoost · datos reales de estaciones BME280</div>
       </div>
     </div>
     <div class="header-meta">
-      <span class="badge badge-blue"><i class="ti ti-cpu" aria-hidden="true"></i> XGBoost · datos reales</span>
-      <span class="badge badge-gray">Tesis doctoral · Ingeniería de Software</span>
+      <span class="badge badge-blue"><i class="ti ti-cpu" aria-hidden="true"></i> <span data-mi="badge1">XGBoost · datos reales</span></span>
+      <span class="badge badge-gray" data-mi="badge2">Tesis doctoral · Ingeniería de Software</span>
     </div>
   </div>
 </header>
@@ -32,23 +32,23 @@
   <section class="metrics-bar" aria-label="Métricas globales del modelo">
     <div class="metric-card">
       <div class="metric-val" style="color:var(--blue-600);">4</div>
-      <div class="metric-lbl">Micro-zonas de estudio</div>
+      <div class="metric-lbl" data-mi="mzonas">Micro-zonas de estudio</div>
     </div>
     <div class="metric-card">
       <div class="metric-val" style="color:var(--teal-600);" id="mb-temp">—</div>
-      <div class="metric-lbl">Predicción típica (t+1h)</div>
+      <div class="metric-lbl" data-mi="mpred">Predicción típica (t+1h)</div>
     </div>
     <div class="metric-card">
       <div class="metric-val" style="color:var(--amber-700);" id="mb-r2">—</div>
-      <div class="metric-lbl">R² del modelo (CV temporal)</div>
+      <div class="metric-lbl" data-mi="mr2">R² del modelo (CV temporal)</div>
     </div>
     <div class="metric-card">
       <div class="metric-val" style="color:var(--coral-700);" id="mb-rmse">—</div>
-      <div class="metric-lbl">RMSE (holdout: <span id="mb-ho">—</span>)</div>
+      <div class="metric-lbl"><span data-mi="mrmse">RMSE (holdout:</span> <span id="mb-ho">—</span><span data-mi="mrmse2">)</span></div>
     </div>
     <div class="metric-card">
       <div class="metric-val" style="color:var(--purple-600);" id="mb-lat">—</div>
-      <div class="metric-lbl">Latencia de inferencia</div>
+      <div class="metric-lbl" data-mi="mlat">Latencia de inferencia</div>
     </div>
   </section>
 
@@ -194,9 +194,9 @@
 
       <!-- Tabs -->
       <div class="tab-row" role="tablist">
-        <button class="tab-btn active" role="tab" aria-selected="true"  onclick="switchTab('zones',this)">Zonas</button>
-        <button class="tab-btn"        role="tab" aria-selected="false" onclick="switchTab('forecast',this)">Pronóstico</button>
-        <button class="tab-btn"        role="tab" aria-selected="false" onclick="switchTab('model',this)">Modelo GBR</button>
+        <button class="tab-btn active" role="tab" aria-selected="true"  data-mi="tzonas" onclick="switchTab('zones',this)">Zonas</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" data-mi="tpron" onclick="switchTab('forecast',this)">Pronóstico</button>
+        <button class="tab-btn"        role="tab" aria-selected="false" data-mi="tmodelo" onclick="switchTab('model',this)">Modelo GBR</button>
       </div>
 
       <!-- TAB: ZONAS -->
@@ -223,11 +223,11 @@
       <!-- TAB: MODELO (métricas reales, sin valores inventados por zona) -->
       <div id="tab-model" class="tab-content" style="display:none;">
         <div class="model-section">
-          <div class="model-block-title">Métricas del modelo (global · datos reales)</div>
+          <div class="model-block-title" data-mi="mmetricas">Métricas del modelo (global · datos reales)</div>
           <div id="r2-bars"></div>
         </div>
         <div class="model-section">
-          <div class="model-block-title">Importancia real de features</div>
+          <div class="model-block-title" data-mi="mimp">Importancia real de features</div>
           <div id="rmse-bars"></div>
         </div>
         <div class="model-info-box">
@@ -254,8 +254,8 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div>Doctorado en Ingeniería de Software · Fábrica de Software Universitaria · Bogotá D.C.</div>
-    <div>Modelo XGBoost · Datos reales de estaciones BME280 · <span id="foot-src">cargando estado de la API…</span></div>
+    <div data-mi="ftesis">Doctorado en Ingeniería de Software · Fábrica de Software Universitaria · Bogotá D.C.</div>
+    <div><span data-mi="footer">Modelo XGBoost · Datos reales de estaciones BME280 · </span><span id="foot-src">cargando estado de la API…</span></div>
   </div>
 </footer>
 

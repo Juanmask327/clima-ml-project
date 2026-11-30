@@ -19,15 +19,20 @@
        HEADER
   ══════════════════════════════════════════════ -->
   <div class="header">
-    <h1>Predicción Climática por Micro-zona</h1>
-    <p>Modelo de Machine Learning · Stacking Ensemble (XGBoost + RF + Ridge)</p>
+    <h1 data-i18n="titulo">Predicción Climática por Micro-zona</h1>
+    <p data-i18n="subtitulo">Modelo de Machine Learning · Stacking Ensemble (XGBoost + RF + Ridge)</p>
     <span class="model-badge">
-      <i class="ti ti-cpu"></i> Entrenado con datos reales de estaciones BME280
+      <i class="ti ti-cpu"></i> <span data-i18n="badge_modelo">Entrenado con datos reales de estaciones BME280</span>
     </span>
     <div class="api-status-wrap">
       <span class="api-status" id="api-status" role="button" tabindex="0"
             title="Ver diagnóstico de la conexión"
             onclick="toggleApiPanel()">● Comprobando API…</span>
+
+      <!-- Botón de idioma ES/EN -->
+      <button class="theme-toggle" id="lang-toggle" role="button" tabindex="0"
+              style="font-size:12px;font-weight:600;"
+              onclick="toggleLang()">EN</button>
 
       <!-- Botón de tema claro/oscuro -->
       <button class="theme-toggle" id="theme-toggle" role="button"
@@ -37,20 +42,20 @@
       <!-- Panel de diagnóstico (se abre al pulsar el badge) -->
       <div class="api-panel" id="api-panel" style="display:none;">
         <div class="ap-title">
-          <i class="ti ti-radar-2"></i> Diagnóstico de la API
+          <i class="ti ti-radar-2"></i> <span data-i18n="ap_titulo">Diagnóstico de la API</span>
           <button class="ap-close" onclick="toggleApiPanel(false)"
-                  title="Cerrar">✕</button>
+                  title="Cerrar" data-i18n-title="ap_cerrar">✕</button>
         </div>
         <div id="api-panel-body">
-          <div class="ap-row"><span>Servidor</span><code id="ap-server">—</code></div>
-          <div class="ap-row"><span>Estado</span><span id="ap-estado">…</span></div>
-          <div class="ap-row"><span>Modelo</span><span id="ap-modelo">…</span></div>
-          <div class="ap-row"><span>Entrenado con</span><span id="ap-modo">…</span></div>
-          <div class="ap-row"><span>Muestras</span><span id="ap-muestras">…</span></div>
-          <div class="ap-row"><span>R² / RMSE</span><span id="ap-metricas">…</span></div>
-          <div class="ap-row"><span>Latencia</span><span id="ap-latencia">…</span></div>
+          <div class="ap-row"><span data-i18n="ap_servidor">Servidor</span><code id="ap-server">—</code></div>
+          <div class="ap-row"><span data-i18n="ap_estado">Estado</span><span id="ap-estado">…</span></div>
+          <div class="ap-row"><span data-i18n="ap_modelo">Modelo</span><span id="ap-modelo">…</span></div>
+          <div class="ap-row"><span data-i18n="ap_entrenado">Entrenado con</span><span id="ap-modo">…</span></div>
+          <div class="ap-row"><span data-i18n="ap_muestras">Muestras</span><span id="ap-muestras">…</span></div>
+          <div class="ap-row"><span data-i18n="ap_metricas">R² / RMSE</span><span id="ap-metricas">…</span></div>
+          <div class="ap-row"><span data-i18n="ap_latencia">Latencia</span><span id="ap-latencia">…</span></div>
           <button class="ap-refresh" onclick="loadApiDiagnostics()">
-            <i class="ti ti-refresh"></i> Volver a comprobar
+            <i class="ti ti-refresh"></i> <span data-i18n="ap_revisar">Volver a comprobar</span>
           </button>
         </div>
       </div>
@@ -61,11 +66,11 @@
        TABS
   ══════════════════════════════════════════════ -->
   <div class="tab-row">
-    <button class="tab-btn active" onclick="switchTab('predict', this)">Predicción</button>
-    <button class="tab-btn"        onclick="switchTab('forecast', this)">Pronóstico 7 días</button>
-    <button class="tab-btn"        onclick="switchTab('model', this)">Métricas del modelo</button>
-    <button class="tab-btn"        onclick="switchTab('mapa', this)">Mapa de zonas</button>
-    <button class="tab-btn"        onclick="switchTab('prototipo', this)">El prototipo</button>
+    <button class="tab-btn active" data-i18n="tab_predict" onclick="switchTab('predict', this)">Predicción</button>
+    <button class="tab-btn"        data-i18n="tab_forecast" onclick="switchTab('forecast', this)">Pronóstico 7 días</button>
+    <button class="tab-btn"        data-i18n="tab_model" onclick="switchTab('model', this)">Métricas del modelo</button>
+    <button class="tab-btn"        data-i18n="tab_mapa" onclick="switchTab('mapa', this)">Mapa de zonas</button>
+    <button class="tab-btn"        data-i18n="tab_prototipo" onclick="switchTab('prototipo', this)">El prototipo</button>
   </div>
 
   <!-- ══════════════════════════════════════════════
@@ -73,11 +78,11 @@
   ══════════════════════════════════════════════ -->
   <div id="tab-predict">
 
-    <div class="section-title">Variables de entrada (features)</div>
+    <div class="section-title" data-i18n="st_variables">Variables de entrada (features)</div>
     <div class="feature-grid" style="margin-bottom:1rem;">
 
       <div class="card input-row">
-        <label>Temperatura actual (°C)
+        <label><span data-i18n="lbl_temp">Temperatura actual (°C)</span>
           <span class="val" id="v-temp">18°C</span>
         </label>
         <input type="range" data-var="temp" min="-10" max="45" value="18" step="1"
@@ -85,7 +90,7 @@
       </div>
 
       <div class="card input-row">
-        <label>Humedad relativa (%)
+        <label><span data-i18n="lbl_hum">Humedad relativa (%)</span>
           <span class="val" id="v-hum">65%</span>
         </label>
         <input type="range" data-var="hum" min="0" max="100" value="65" step="1"
@@ -93,7 +98,7 @@
       </div>
 
       <div class="card input-row">
-        <label>Presión atm. (hPa)
+        <label><span data-i18n="lbl_pres">Presión atm. (hPa)</span>
           <span class="val" id="v-pres">750</span>
         </label>
         <input type="range" data-var="pres" min="700" max="800" value="750" step="1"
@@ -104,14 +109,14 @@
 
     <div class="info-box" style="margin-bottom:1rem;">
       <i class="ti ti-device-desktop-analytics" style="margin-top:1px;flex-shrink:0;"></i>
-      <span>
+      <span data-i18n="info_bme" data-i18n-html>
         Modelo entrenado con <strong>datos reales</strong> de estaciones BME280
         (temperatura, humedad y presión atmosférica). La hora del día también
         se usa como variable: la predicción es para la <strong>siguiente hora</strong>.
       </span>
     </div>
 
-    <div class="section-title">Importancia de las características (real · XGBoost + RF)</div>
+    <div class="section-title" data-i18n="st_importancia">Importancia de las características (real · XGBoost + RF)</div>
     <div class="importance-grid" id="importance-grid">
       <div class="feature-item">
         <div class="f-label">Temperatura actual</div>
@@ -146,7 +151,7 @@
     </div><!-- /importance-grid -->
 
     <button class="predict-btn" onclick="predict()">
-      <i class="ti ti-cpu"></i> Ejecutar predicción (modelo real)
+      <i class="ti ti-cpu"></i> <span data-i18n="btn_predecir">Ejecutar predicción (modelo real)</span>
     </button>
 
     <!-- Panel de resultados -->
@@ -160,14 +165,14 @@
       </div>
       <div style="margin-bottom:12px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:13px;color:var(--color-text-secondary);">Confianza del modelo</span>
+          <span style="font-size:13px;color:var(--color-text-secondary);" data-i18n="lbl_confianza">Confianza del modelo</span>
           <span style="font-size:13px;font-weight:500;" id="res-conf">—</span>
         </div>
         <div class="confidence-bar">
           <div class="confidence-fill" id="conf-fill" style="width:0%;"></div>
         </div>
         <div style="font-size:11px;color:var(--color-text-secondary);">
-          RMSE estimado: <span id="res-rmse">—</span>
+          <span data-i18n="lbl_rmse_est">RMSE estimado:</span> <span id="res-rmse">—</span>
         </div>
         <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px;" id="res-source"></div>
       </div><!-- /bloque confianza -->
@@ -175,15 +180,15 @@
       <div class="result-grid">
         <div class="result-item">
           <div class="ri-val" id="r-lluvia">—</div>
-          <div class="ri-lab">Prob. lluvia</div>
+          <div class="ri-lab" data-i18n="ri_lluvia">Prob. lluvia</div>
         </div>
         <div class="result-item">
           <div class="ri-val" id="r-sensacion">—</div>
-          <div class="ri-lab">Sensación térmica</div>
+          <div class="ri-lab" data-i18n="ri_sensacion">Sensación térmica</div>
         </div>
         <div class="result-item">
           <div class="ri-val" id="r-hora">—</div>
-          <div class="ri-lab">Hora usada (modelo)</div>
+          <div class="ri-lab" data-i18n="ri_hora">Hora usada (modelo)</div>
         </div>
       </div>
     </div><!-- /result-panel -->
@@ -195,14 +200,14 @@
   ══════════════════════════════════════════════ -->
   <div id="tab-forecast" style="display:none;">
 
-    <div class="section-title">Pronóstico 7 días · micro-zona</div>
+    <div class="section-title" data-i18n="st_forecast">Pronóstico 7 días · micro-zona</div>
     <div class="forecast-row" id="forecast-row"></div>
 
     <div style="margin-top:1.5rem;">
-      <div class="section-title">Temperatura (°C) — tendencia predicha</div>
+      <div class="section-title" data-i18n="st_tendencia">Temperatura (°C) — tendencia predicha</div>
       <div class="legend">
-        <span><span class="legend-sq" style="background:#185FA5;"></span>Temp. máx.</span>
-        <span><span class="legend-sq" style="background:#0F6E56;border:1px dashed #0F6E56;"></span>Temp. mín.</span>
+        <span><span class="legend-sq" style="background:#185FA5;"></span><span data-i18n="lg_max">Temp. máx.</span></span>
+        <span><span class="legend-sq" style="background:#0F6E56;border:1px dashed #0F6E56;"></span><span data-i18n="lg_min">Temp. mín.</span></span>
       </div>
       <div style="position:relative;width:100%;height:200px;">
         <canvas id="forecastChart"
@@ -219,12 +224,12 @@
   ══════════════════════════════════════════════ -->
   <div id="tab-model" style="display:none;">
 
-    <div class="section-title">Arquitectura del modelo</div>
+    <div class="section-title" data-i18n="st_arquitectura">Arquitectura del modelo</div>
     <div class="card" style="margin-bottom:10px;">
       <div style="font-size:14px;font-weight:500;margin-bottom:6px;">
-        <span id="arch-name">XGBoost (Gradient Boosting)</span>
+        <span id="arch-name" data-i18n="arch_nombre">XGBoost (Gradient Boosting)</span>
       </div>
-      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.7;" id="arch-desc">
+      <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.7;" id="arch-desc" data-i18n="arch_desc">
         XGBoost captura relaciones no lineales entre las variables del sensor
         (temperatura, humedad, presión) y el ciclo horario del día. La
         arquitectura se eligió por validación cruzada temporal comparando
@@ -234,29 +239,29 @@
       </div>
     </div>
 
-    <div class="section-title">Métricas de evaluación (validación cruzada temporal 5-fold)</div>
+    <div class="section-title" data-i18n="st_metricas_cv">Métricas de evaluación (validación cruzada temporal 5-fold)</div>
     <div class="metrics-source" id="metrics-source">Cargando métricas…</div>
     <div class="metrics-row" style="margin-bottom:8px;">
       <div class="metric-card">
         <div class="mc-val" style="color:#185FA5;" id="m-r2">0.826</div>
-        <div class="mc-lab">R² Score</div>
+        <div class="mc-lab" data-i18n="mc_r2">R² Score</div>
       </div>
       <div class="metric-card">
         <div class="mc-val" style="color:#0F6E56;" id="m-rmse">2.15°C</div>
-        <div class="mc-lab">RMSE</div>
+        <div class="mc-lab" data-i18n="mc_rmse">RMSE</div>
       </div>
       <div class="metric-card">
         <div class="mc-val" style="color:#854F0B;" id="m-mae">1.39°C</div>
-        <div class="mc-lab">MAE</div>
+        <div class="mc-lab" data-i18n="mc_mae">MAE</div>
       </div>
     </div>
     <div class="metrics-row">
-      <div class="metric-card"><div class="mc-val" id="m-samples">381</div><div class="mc-lab">Horas de entrenamiento</div></div>
-      <div class="metric-card"><div class="mc-val" id="m-features">7</div><div class="mc-lab">Features usadas</div></div>
-      <div class="metric-card"><div class="mc-val" id="m-persist">2.15°C</div><div class="mc-lab">Baseline persistencia</div></div>
+      <div class="metric-card"><div class="mc-val" id="m-samples">381</div><div class="mc-lab" data-i18n="mc_muestras">Horas de entrenamiento</div></div>
+      <div class="metric-card"><div class="mc-val" id="m-features">7</div><div class="mc-lab" data-i18n="mc_features">Features usadas</div></div>
+      <div class="metric-card"><div class="mc-val" id="m-persist">2.15°C</div><div class="mc-lab" data-i18n="mc_persist">Baseline persistencia</div></div>
     </div>
 
-    <div class="section-title" style="margin-top:1.5rem;">Hiperparámetros óptimos (XGBoost · Optuna 50 trials)</div>
+    <div class="section-title" style="margin-top:1.5rem;" data-i18n="st_hiper">Hiperparámetros óptimos (XGBoost · Optuna 50 trials)</div>
     <div class="metrics-source" id="hp-source">Valores de referencia</div>
     <div class="card">
       <table>
@@ -272,7 +277,7 @@
 
     <div class="info-box">
       <i class="ti ti-info-circle" style="margin-top:1px;flex-shrink:0;"></i>
-      <span>
+      <span data-i18n="info_modelo">
         Arquitectura elegida automáticamente por validación cruzada temporal:
         XGBoost solo superó tanto al baseline de persistencia como al
         stacking (XGB + RF + Ridge), que sobreajusta con 381 horas de datos.
@@ -288,15 +293,16 @@
   ══════════════════════════════════════════════ -->
   <div id="tab-mapa" style="display:none;">
 
-    <div class="section-title">Mapa geoespacial · micro-zonas de Bogotá D.C.</div>
+    <div class="section-title" data-i18n="st_mapa">Mapa geoespacial · micro-zonas de Bogotá D.C.</div>
     <div class="info-box" style="margin-bottom:10px;">
       <i class="ti ti-map-pin" style="margin-top:1px;flex-shrink:0;"></i>
-      <span>
+      <span data-i18n="info_mapa" data-i18n-html>
         Área de estudio de la tesis (4 micro-zonas). Las predicciones se
         calculan <strong>en vivo</strong> con el modelo entrenado sobre las
         condiciones típicas medidas por la red de estaciones BME280.
-        También se puede abrir directo en <a href="/mapa/" target="_blank" style="color:var(--color-primary,#185FA5);">/mapa/</a>.
+        También se puede abrir directo en
       </span>
+      <a href="/mapa/" target="_blank" style="color:var(--color-primary,#185FA5);" data-i18n="info_mapa_link">/mapa/</a>
     </div>
 
     <div class="card" style="padding:0;overflow:hidden;">
@@ -312,9 +318,9 @@
   ══════════════════════════════════════════════ -->
   <div id="tab-prototipo" style="display:none;">
 
-    <div class="section-title">¿Qué es este prototipo?</div>
+    <div class="section-title" data-i18n="st_que_es">¿Qué es este prototipo?</div>
     <div class="card" style="margin-bottom:10px;">
-      <div style="font-size:14px;line-height:1.8;">
+      <div style="font-size:14px;line-height:1.8;" data-i18n="proto_que_es" data-i18n-html>
         Un sistema de <strong>predicción de temperatura a una hora vista</strong>
         por micro-zona climática. Funciona con <strong>datos reales</strong>
         medidos por estaciones Raspberry Pi con sensor BME280
@@ -322,44 +328,41 @@
         sobre todo el ciclo diario — y sirve la predicción como API y
         aplicación web.
       </div>
-      <div style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;" data-i18n="proto_tesis">
         Es el prototipo funcional de un trabajo de tesis doctoral:
         todo el pipeline (ingesta → modelo → API → interfaz) es
         reproducible y está versionado en GitHub.
       </div>
     </div>
 
-    <div class="section-title">Cómo funciona</div>
+    <div class="section-title" data-i18n="st_como">Cómo funciona</div>
     <div class="card" style="margin-bottom:10px;">
       <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;font-size:12px;">
         <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
-          <strong>1 · Estaciones</strong><br>
-          Raspberry Pi + BME280 registran cada 5 s: temperatura, humedad y presión.
+          <strong data-i18n="paso1_t">1 · Estaciones</strong><br>
+          <span data-i18n="paso1_d">Raspberry Pi + BME280 registran cada 5 s: temperatura, humedad y presión.</span>
         </div>
         <div style="align-self:center;color:var(--color-text-secondary);">→</div>
         <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
-          <strong>2 · Datos</strong><br>
-          432.829 registros se agregan a 381 horas limpias y se define el objetivo:
-          la temperatura de la siguiente hora.
+          <strong data-i18n="paso2_t">2 · Datos</strong><br>
+          <span data-i18n="paso2_d">432.829 registros se agregan a 381 horas limpias y se define el objetivo: la temperatura de la siguiente hora.</span>
         </div>
         <div style="align-self:center;color:var(--color-text-secondary);">→</div>
         <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
-          <strong>3 · Modelo</strong><br>
-          XGBoost optimizado (Optuna) con 7 features: las 3 medidas + ciclo
-          horario + derivadas de humedad.
+          <strong data-i18n="paso3_t">3 · Modelo</strong><br>
+          <span data-i18n="paso3_d">XGBoost optimizado (Optuna) con 7 features: las 3 medidas + ciclo horario + derivadas de humedad.</span>
         </div>
         <div style="align-self:center;color:var(--color-text-secondary);">→</div>
         <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
-          <strong>4 · Servicio</strong><br>
-          API REST (FastAPI) + esta interfaz. El pronóstico y las métricas
-          se sirven en vivo.
+          <strong data-i18n="paso4_t">4 · Servicio</strong><br>
+          <span data-i18n="paso4_d">API REST (FastAPI) + esta interfaz. El pronóstico y las métricas se sirven en vivo.</span>
         </div>
       </div>
     </div>
 
     <div class="info-box" style="margin-bottom:14px;">
       <i class="ti ti-flask" style="margin-top:1px;flex-shrink:0;"></i>
-      <span>
+      <span data-i18n="info_rigor" data-i18n-html>
         <strong>Rigor metodológico:</strong> validación con series temporales
         (sin fuga de información), comparación honesta contra el baseline de
         persistencia y contra un stacking ensemble, y prueba final en 76 horas
@@ -368,14 +371,14 @@
       </span>
     </div>
 
-    <div class="section-title">Aplicabilidad en el mundo real</div>
+    <div class="section-title" data-i18n="st_aplic">Aplicabilidad en el mundo real</div>
     <div class="feature-grid" style="margin-bottom:10px;">
 
       <div class="card">
         <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
-          <i class="ti ti-plant"></i> Agricultura
+          <i class="ti ti-plant"></i> <span data-i18n="uso_agri_t">Agricultura</span>
         </div>
-        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;" data-i18n="uso_agri_d" data-i18n-html>
           Alerta temprana de <strong>heladas</strong> a una hora vista para activar
           riego protectivo o cubiertas en cultivos sensibles. La humedad y la
           caída nocturna de temperatura son señales que el modelo ya usa.
@@ -384,9 +387,9 @@
 
       <div class="card">
         <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
-          <i class="ti ti-building-community"></i> Ciudades inteligentes
+          <i class="ti ti-building-community"></i> <span data-i18n="uso_ciudad_t">Ciudades inteligentes</span>
         </div>
-        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;" data-i18n="uso_ciudad_d" data-i18n-html>
           Mapas de <strong>micro-climas urbanos</strong>: cada estación cubre su
           entorno inmediato (islas de calor, corredores de viento) — la escala
           exacta que los pronósticos regionales no resuelven.
@@ -395,9 +398,9 @@
 
       <div class="card">
         <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
-          <i class="ti ti-heartbeat"></i> Salud pública
+          <i class="ti ti-heartbeat"></i> <span data-i18n="uso_salud_t">Salud pública</span>
         </div>
-        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;" data-i18n="uso_salud_d" data-i18n-html>
           Aviso anticipado de <strong>olas de calor locales</strong> para proteger
           a poblaciones vulnerables (adultos mayores, trabajo exterior) con
           antelación suficiente para actuar.
@@ -406,9 +409,9 @@
 
       <div class="card">
         <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
-          <i class="ti ti-bolt"></i> Energía
+          <i class="ti ti-bolt"></i> <span data-i18n="uso_energia_t">Energía</span>
         </div>
-        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;" data-i18n="uso_energia_d" data-i18n-html>
           La temperatura horaria anticipa la <strong>demanda de climatización</strong>
           por zona — útil para edificios con gestión energética y para redes de
           distribución locales.
@@ -417,9 +420,9 @@
 
       <div class="card">
         <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
-          <i class="ti ti-calendar-event"></i> Eventos y obra civil
+          <i class="ti ti-calendar-event"></i> <span data-i18n="uso_eventos_t">Eventos y obra civil</span>
         </div>
-        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;" data-i18n="uso_eventos_d" data-i18n-html>
           Decisiones operativas al aire libre: <strong>montajes, deportes,
           construcción</strong>. Una hora de margen basta para reprogramar
           tareas sensibles a la lluvia o al viento.
@@ -430,7 +433,7 @@
         <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
           <i class="ti ti-devices"></i> IoT e ingesta continua
         </div>
-        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;" data-i18n="uso_iot_d" data-i18n-html>
           El pipeline acepta <strong>nuevos datos por comando único</strong>
           (<code>actualizar_datos.ps1</code>). Con ingesta continua
           (MQTT/InfluxDB) el mismo esquema escala a operación 24/7.
@@ -439,16 +442,16 @@
 
     </div>
 
-    <div class="section-title">Limitaciones actuales y camino a producción</div>
+    <div class="section-title" data-i18n="st_limit">Limitaciones actuales y camino a producción</div>
     <div class="card" style="margin-bottom:10px;">
-      <div style="font-size:12.5px;line-height:1.7;color:var(--color-text-secondary);">
+      <div style="font-size:12.5px;line-height:1.7;color:var(--color-text-secondary);" data-i18n="proto_limit1" data-i18n-html>
         <strong>Lo que limita al prototipo hoy</strong>
         — la cobertura de muestreo (17 días en 19 meses, 3 estaciones en
         altura) acota las métricas; el margen sobre el baseline es real
         pero estrecho; las probabilidades de lluvia son heurísticas, no
         salida del modelo.
       </div>
-      <div style="font-size:12.5px;line-height:1.7;margin-top:8px;">
+      <div style="font-size:12.5px;line-height:1.7;margin-top:8px;" data-i18n="proto_limit2" data-i18n-html>
         <strong>Para operación real</strong>
         se necesita: red de estaciones con muestreo continuo, ingesta en vivo
         (MQTT → base de datos), re-entrenamiento periódico automático y
@@ -466,8 +469,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
 <!-- ── Módulos del proyecto (orden importa; versionar tras cambios) ── -->
-<script src="/js/model.js?v=30.4"></script>
-<script src="/js/ui.js?v=30.4"></script>
+<script src="/js/model.js?v=31.0"></script>
+<script src="/js/i18n.js?v=31.0"></script>
+<script src="/js/ui.js?v=31.0"></script>
 
 </body>
 </html>

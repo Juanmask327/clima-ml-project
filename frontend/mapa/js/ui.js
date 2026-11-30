@@ -12,6 +12,69 @@
 
 'use strict';
 
+/* ── i18n del mapa (ES/EN) — lo controla el prototipo vía ?lang ── */
+const MAP_TRADS = {
+  es: {
+    titulo: 'Micro-zonas Climáticas · Bogotá D.C.',
+    subtitulo: 'Predicción con XGBoost · datos reales de estaciones BME280',
+    badge1: 'XGBoost · datos reales',
+    badge2: 'Tesis doctoral · Ingeniería de Software',
+    mzonas: 'Micro-zonas de estudio', mpred: 'Predicción típica (t+1h)',
+    mr2: 'R² del modelo (CV temporal)', mrmse: 'RMSE (holdout:', mrmse2: ')',
+    mlat: 'Latencia de inferencia',
+    tzonas: 'Zonas', tpron: 'Pronóstico', tmodelo: 'Modelo GBR',
+    mmetricas: 'Métricas del modelo (global · datos reales)',
+    mimp: 'Importancia real de features',
+    selZona: 'Selecciona una zona',
+    impTitulo: 'Importancia de features',
+    lblR2: 'R² (CV temporal)', lblMAE: 'MAE',
+    lblHoras: 'Horas de entrenamiento', lblPersist: 'Baselina persistencia (RMSE)',
+    notas: 'Métricas en vivo de la API · {n} horas reales · holdout 1.89 vs 2.23°C (15% mejor que el naive)',
+    notasOff: 'API sin conexión: se muestran los valores del último entrenamiento · holdout 1.89 vs 2.23°C (15% mejor que el naive)',
+    notaMet: 'Importancias del modelo global (entrenado con la red de 3 estaciones). La diferenciación por zona requiere una estación en cada zona.',
+    subSvg: 't+1h · hora {h}:00',
+    subSvgOff: 'offline · condición típica',
+    footer: 'Modelo XGBoost · Datos reales de estaciones BME280 ·',
+    ftesis: 'Doctorado en Ingeniería de Software · Fábrica de Software Universitaria · Bogotá D.C.',
+    apiOn: 'API en vivo conectada',
+    apiOff: 'API desconectada (valores del último entrenamiento)',
+  },
+  en: {
+    titulo: 'Climate Micro-zones · Bogotá D.C.',
+    subtitulo: 'XGBoost prediction · real data from BME280 stations',
+    badge1: 'XGBoost · real data',
+    badge2: 'Doctoral thesis · Software Engineering',
+    mzonas: 'Study micro-zones', mpred: 'Typical prediction (t+1h)',
+    mr2: 'Model R² (temporal CV)', mrmse: 'RMSE (holdout:', mrmse2: ')',
+    mlat: 'Inference latency',
+    tzonas: 'Zones', tpron: 'Forecast', tmodelo: 'GBR model',
+    mmetricas: 'Model metrics (global · real data)',
+    mimp: 'Real feature importance',
+    selZona: 'Select a zone',
+    impTitulo: 'Feature importance',
+    lblR2: 'R² (temporal CV)', lblMAE: 'MAE',
+    lblHoras: 'Training hours', lblPersist: 'Persistence baseline (RMSE)',
+    notas: 'Live API metrics · {n} real hours · holdout 1.89 vs 2.23°C (15% better than naive)',
+    notasOff: 'API offline: showing values from the last training · holdout 1.89 vs 2.23°C (15% better than naive)',
+    notaMet: 'Importances of the global model (trained on the 3-station network). Per-zone differentiation requires one station per zone.',
+    subSvg: 't+1h · hour {h}:00',
+    subSvgOff: 'offline · typical condition',
+    footer: 'XGBoost model · Real data from BME280 stations ·',
+    ftesis: 'Software Engineering Doctorate · University Software Factory · Bogotá D.C.',
+    apiOn: 'Live API connected',
+    apiOff: 'API offline (values from the last training)',
+  },
+};
+let MAP_LANG = 'es';
+function mt(clave, params) {
+  let txt = (MAP_TRADS[MAP_LANG] && MAP_TRADS[MAP_LANG][clave]) || MAP_TRADS.es[clave] || clave;
+  if (params) Object.entries(params).forEach(([k, v]) => { txt = txt.replaceAll(`{${k}}`, v); });
+  return txt;
+}
+function applyMapI18n() {
+  document.querySelectorAll('[data-mi]').forEach(el => { el.textContent = mt(el.dataset.mi); });
+}
+
 /* ── Estado ─────────────────────────────────────────────── */
 let zonaActiva   = 1;
 let zonaForecast = 1;
@@ -40,6 +103,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (new URLSearchParams(location.search).get('tema') === 'dark') {
     document.documentElement.dataset.theme = 'dark';
   }
+  // Idioma: lo controla el prototipo padre vía ?lang=en
+  if (new URLSearchParams(location.search).get('lang') === 'en') {
+    MAP_LANG = 'en';
+    document.documentElement.lang = 'en';
+  }
+  applyMapI18n();
 
   buildZoneList();
   buildZoneSelector();
@@ -67,11 +136,9 @@ async function cargarModelo() {
   setEl('mb-ho', `${(modelInfo.rmse * 0.882).toFixed(2)} vs ${modelInfo.persist_rmse.toFixed(2)} naive`);
   setEl('mb-lat', apiOnline ? `${latencia} ms` : 'offline');
   setEl('mi-note', apiOnline
-    ? `Métricas en vivo de la API · ${modelInfo.n_samples} horas reales · holdout 1.89 vs 2.23°C (15% mejor que el naive)`
-    : 'API sin conexión: se muestran los valores del último entrenamiento · holdout 1.89 vs 2.23°C (15% mejor que el naive)');
-  setEl('foot-src', apiOnline
-    ? 'API en vivo conectada'
-    : 'API desconectada (valores del último entrenamiento)');
+    ? mt('notas', {n: modelInfo.n_samples.toLocaleString('es')})
+    : mt('notasOff'));
+  setEl('foot-src', apiOnline ? mt('apiOn') : mt('apiOff'));
 
   buildModelBars();
 }
@@ -92,7 +159,7 @@ async function predecirZona(z) {
     predicciones[z.id] = { temp: d.pred_temp, conf: d.confidence };
     // SVG del mapa
     setEl(`svg-z${z.id}-temp`, `Z${z.id} · ${d.pred_temp}°C`);
-    setEl(`svg-z${z.id}-sub`, `t+1h · hora ${String(d.hora_usada).padStart(2, '0')}:00`);
+    setEl(`svg-z${z.id}-sub`, mt('subSvg', {h: String(d.hora_usada).padStart(2, '0')}));
     // Tarjeta de la lista
     const ziTemp = document.querySelector(`#zi-${z.id} .zi-temp`);
     if (ziTemp) ziTemp.textContent = `${d.pred_temp}°C`;
@@ -106,7 +173,7 @@ async function predecirZona(z) {
     // Fallback: la persistencia (t+1h ≈ t) como estimación
     predicciones[z.id] = { temp: z.vars.temp, conf: null };
     setEl(`svg-z${z.id}-temp`, `Z${z.id} · ${z.vars.temp.toFixed(1)}°C`);
-    setEl(`svg-z${z.id}-sub`, 'offline · condición típica');
+    setEl(`svg-z${z.id}-sub`, mt('subSvgOff'));
     const ziTemp = document.querySelector(`#zi-${z.id} .zi-temp`);
     if (ziTemp) ziTemp.textContent = `${z.vars.temp.toFixed(1)}°C`;
     const fzTemp = document.querySelector(`#fz-${z.id} .zsel-temp`);
@@ -192,7 +259,7 @@ function selectZona(id) {
 
   document.getElementById('det-dot').style.background = z.color;
   document.getElementById('det-name').textContent =
-    `${z.nombre} — modelo: ${modelInfo.arch === 'xgb' ? 'XGBoost' : 'Stacking'}`;
+    `${z.nombre} — ${mt('impTitulo')}: ${modelInfo.arch === 'xgb' ? 'XGBoost' : 'Stacking'}`;
 
   const imp = (modelInfo && modelInfo.feature_importances) || {};
   const colores = ['#D85A30', '#185FA5', '#1D9E75', '#BA7517', '#7F77DD', '#D4537E'];
@@ -210,8 +277,7 @@ function selectZona(id) {
   `).join('') + `
     <div class="model-info-box" style="margin-top:8px;">
       <i class="ti ti-info-circle"></i>
-      Importancias del modelo global (entrenado con la red de 3 estaciones).
-      La diferenciación por zona requiere una estación en cada zona.
+      ${mt('notaMet')}
     </div>`;
 }
 
@@ -368,13 +434,13 @@ function buildModelBars() {
 
   const evalEl = document.getElementById('r2-bars');
   evalEl.innerHTML = [
-    { label: 'R² (CV temporal)', pct: m.r2_score * 100,
+    { label: mt('lblR2'), pct: m.r2_score * 100,
       val: m.r2_score.toFixed(3), color: '#185FA5' },
-    { label: 'MAE', pct: (m.mae / 3) * 100,
+    { label: mt('lblMAE'), pct: (m.mae / 3) * 100,
       val: `${m.mae.toFixed(2)}°C`, color: '#1D9E75' },
-    { label: 'Horas de entrenamiento', pct: (m.n_samples / 8760) * 100,
+    { label: mt('lblHoras'), pct: (m.n_samples / 8760) * 100,
       val: m.n_samples.toLocaleString('es'), color: '#BA7517' },
-    { label: 'Baselina persistencia (RMSE)', pct: (m.persist_rmse / 3) * 100,
+    { label: mt('lblPersist'), pct: (m.persist_rmse / 3) * 100,
       val: `${m.persist_rmse.toFixed(2)}°C`, color: '#999' },
   ].map(b => `
     <div class="bar-row">

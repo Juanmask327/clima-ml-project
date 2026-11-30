@@ -34,15 +34,19 @@ function aplicarTema(tema, sincronizarMapa = true) {
   const btn = document.getElementById('theme-toggle');
   if (btn) {
     btn.textContent = tema === 'dark' ? '☀️' : '🌙';
-    btn.title = tema === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    btn.title = tema === 'dark' ? t('btn_tema_cla') : t('btn_tema_osc');
   }
-  // El mapa (iframe) tiene su propio CSS: se le pasa el tema por URL
-  if (sincronizarMapa) {
-    const frame = document.getElementById('mapa-frame');
-    if (frame && frame.src) {
-      frame.src = '/mapa/' + (tema === 'dark' ? '?tema=dark' : '');
-    }
-  }
+  if (sincronizarMapa) sincronizarMapaConPreferencias();
+}
+
+/** Reconstruye la URL del iframe del mapa con tema e idioma activos. */
+function sincronizarMapaConPreferencias() {
+  const frame = document.getElementById('mapa-frame');
+  if (!frame || !frame.src) return;   // solo si ya se cargó alguna vez
+  const params = new URLSearchParams();
+  if (document.documentElement.dataset.theme === 'dark') params.set('tema', 'dark');
+  if (typeof LANG !== 'undefined' && LANG === 'en') params.set('lang', 'en');
+  frame.src = '/mapa/' + (params.toString() ? '?' + params : '');
 }
 
 function toggleTheme() {
@@ -56,10 +60,14 @@ function toggleTheme() {
 
 document.addEventListener('DOMContentLoaded', async () => {
   initTheme();                              // tema antes de pintar nada
+  if (typeof initI18n === 'function') initI18n();   // idioma (localStorage → navegador)
   // Primero se comprueba la API: si no, predict() cae al modo
   // local simulado y la UI lo indica en el badge.
   await probeApi();
   await predict();       // Predicción inicial al cargar la página
+  // Métricas reales desde el arranque: llena la cuadrícula de
+  // importancias de la pestaña Predicción y las tarjetas de Métricas.
+  loadModelInfo().catch(err => console.error('[ModelInfo]', err));
 });
 
 /**
@@ -84,9 +92,9 @@ function setApiStatus(state) {
   if (!el) return;
   el.className = 'api-status ' + state;
   el.textContent = {
-    'api-ok':        '● Modelo ML en vivo (API conectada)',
-    'api-degraded':  '● API sin modelo cargado',
-    'api-off':       '○ Modo local simulado (API desconectada)'
+    'api-ok':        t('api_ok'),
+    'api-degraded':  t('api_degraded'),
+    'api-off':       t('api_off')
   }[state] || '';
 }
 
@@ -127,10 +135,10 @@ async function loadApiDiagnostics() {
   const latencia = Math.round(performance.now() - t0);
 
   if (!health) {
-    setEl('ap-estado', '✗ Sin conexión');
+    setEl('ap-estado', t('ap_sConexion'));
     set('ap-modelo', '—'); set('ap-modo', '—');
     set('ap-muestras', '—'); set('ap-metricas', '—');
-    set('ap-latencia', 'sin respuesta');
+    set('ap-latencia', t('ap_sinResp'));
     return;
   }
 
@@ -139,13 +147,13 @@ async function loadApiDiagnostics() {
   } catch { info = null; }
 
   const cargado = health.model_loaded;
-  setEl('ap-estado', cargado ? '✓ En línea' : '⚠ Sin modelo');
+  setEl('ap-estado', cargado ? t('ap_enlinea') : t('ap_sinmodelo'));
 
   if (info) {
     const esReal = info.mode === 'real';
     set('ap-modelo', info.arch === 'xgb' ? 'XGBoost' : 'Stacking');
-    set('ap-modo', esReal ? 'Datos reales de estaciones BME280' : 'Datos sintéticos');
-    set('ap-muestras', `${info.n_samples.toLocaleString('es')} horas`);
+    set('ap-modo', esReal ? t('ap_datos_reales') : t('ap_datos_sint'));
+    set('ap-muestras', `${info.n_samples.toLocaleString('es')} ${t('ap_horas')}`);
     set('ap-metricas', `R² ${info.r2_score.toFixed(3)} · RMSE ${info.rmse.toFixed(2)}°C`);
   } else {
     set('ap-modelo', '—'); set('ap-modo', '—');
@@ -268,16 +276,14 @@ async function predict() {
 
   // ── Actualizar elementos del DOM ────────────────────────
   setEl('res-icon',     r.icon);
-  setEl('res-temp',     `${r.predTemp}°C predicho`);
+  setEl('res-temp',     t('res_predTemp', {v: r.predTemp}));
   setEl('res-desc',     r.desc);
   setEl('res-conf',     `${r.conf}%`);
   setEl('r-lluvia',     `${r.rainProb}%`);
   setEl('r-sensacion',  `${r.sensacion}°C`);
   setEl('r-hora',       `${String(r.horaUsada).padStart(2, '0')}:00`);
-  setEl('res-rmse',     `±${r.rmse}°C`);
-  setEl('res-source',   source === 'api'
-    ? 'Predicción del modelo ML entrenado con datos reales de estaciones'
-    : 'Simulación local — inicia la API para usar el modelo real');
+  setEl('res-rmse',     t('res_rmse', {v: r.rmse}));
+  setEl('res-source',   source === 'api' ? t('src_api') : t('src_local'));
 
   // ── Barra de confianza animada ───────────────────────────
   const fill = document.getElementById('conf-fill');
@@ -436,14 +442,14 @@ const FALLBACK_MODEL_INFO = {
   arch: 'xgb'
 };
 
-const FEATURE_LABELS = {
-  temp_actual: 'Temperatura actual', humedad: 'Humedad relativa',
-  presion: 'Presión atmosférica', viento: 'Velocidad del viento',
-  nubosidad: 'Nubosidad', indice_uv: 'Índice UV',
-  pressure_delta: 'Δ Presión', hum_effect: 'Efecto humedad',
-  cloud_effect: 'Efecto nubosidad', wind_chill: 'Wind chill',
-  heat_index: 'Índice de calor', hour_sin: 'Ciclo diario (sin)',
-  hour_cos: 'Ciclo diario (cos)'
+const FEATURE_LABELS_I18N = {
+  temp_actual: 'f_temp_actual', humedad: 'f_humedad',
+  presion: 'f_presion', viento: 'f_viento',
+  nubosidad: 'f_nubosidad', indice_uv: 'f_indice_uv',
+  pressure_delta: 'f_pressure_delta', hum_effect: 'f_hum_effect',
+  cloud_effect: 'f_cloud_effect', wind_chill: 'f_wind_chill',
+  heat_index: 'f_heat_index', hour_sin: 'f_hour_sin',
+  hour_cos: 'f_hour_cos',
 };
 
 const HP_ROWS = [
@@ -474,9 +480,7 @@ async function loadModelInfo() {
     info = FALLBACK_MODEL_INFO;
   }
 
-  setEl('metrics-source', fromApi
-    ? 'Métricas reales de validación cruzada (TimeSeriesSplit 5 folds)'
-    : 'Valores de referencia (API desconectada)');
+  setEl('metrics-source', fromApi ? t('ms_fuente') : t('ms_fuente_off'));
 
   // ── Métricas ─────────────────────────────────────────────
   setEl('m-r2',       info.r2_score.toFixed(3));
@@ -501,7 +505,7 @@ async function loadModelInfo() {
   if (grid && top.length) {
     grid.innerHTML = top.map(([f, v], i) => `
         <div class="feature-item">
-          <div class="f-label">${FEATURE_LABELS[f] || f}</div>
+          <div class="f-label">${t(FEATURE_LABELS_I18N[f] || f)}</div>
           <div class="f-bar-wrap">
             <div class="f-bar" style="width:${Math.min(100, v)}%;background:${colors[i % colors.length]};"></div>
           </div>
@@ -522,10 +526,40 @@ async function loadModelInfo() {
           : hp[key];
       }
     });
-    setEl('hp-source', 'Valores óptimos encontrados por Optuna (50 trials)');
+    setEl('hp-source', t('hp_fuente'));
   }
 
   modelInfoLoaded = true;
+}
+
+// ============================================================
+//  REFRESCO DE TEXTOS DINÁMICOS (al cambiar idioma)
+// ============================================================
+// i18n.js lo invoca tras un cambio de ES/EN: re-renderiza lo que
+// se pintó con el idioma anterior sin repetir las peticiones.
+
+async function refrescarTextosDinamicos() {
+  // Badge de estado de la API
+  const badge = document.getElementById('api-status');
+  if (badge) {
+    const estado = ['api-ok', 'api-degraded', 'api-off']
+      .find(c => badge.className.includes(c));
+    if (estado) setApiStatus(estado);
+  }
+  // Panel de resultados (si ya hay una predicción)
+  if (document.getElementById('result-panel').style.display !== 'none') {
+    await predict();
+  }
+  // Métricas: relanzar el render con el idioma nuevo si ya cargaron
+  if (modelInfoLoaded) {
+    modelInfoLoaded = false;          // permite re-render
+    await loadModelInfo();
+  }
+  // Pronóstico: si la pestaña está visible, regenerar tarjetas/gráfico
+  const tabFc = document.getElementById('tab-forecast');
+  if (tabFc && tabFc.style.display !== 'none') {
+    await buildForecast();
+  }
 }
 
 // ============================================================
