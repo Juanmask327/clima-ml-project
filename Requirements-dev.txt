@@ -19,3 +19,6 @@ httpx==0.28.1        # cliente HTTP para tests de la API
 
 # ── Explicabilidad (ver backend/model/shap_analysis.py) ────
 shap==0.54.1
+
+# ── Presentación de tesis (ver docs/presentacion/) ──────────
+python-pptx==1.0.2
