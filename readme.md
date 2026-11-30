@@ -6,7 +6,7 @@ y con interfaz web en HTML + JavaScript puro.
 
 | | |
 |---|---|
-| 🌐 **App pública (temporal)** | https://counters-capitol-ago-institution.trycloudflare.com |
+| 🌐 **App pública (temporal — ver nota)** | La genera `.\start_deploy.ps1` (URL nueva en cada sesión) |
 | 📦 **Repositorio** | https://github.com/Juanmask327/clima-ml-project |
 | 📊 **Métricas (CV temporal, datos reales)** | R² 0.826 · RMSE 2.147 °C · MAE 1.395 °C |
 | 🧪 **Tests** | 26/26 (`pytest backend/tests/`) |
@@ -46,6 +46,21 @@ clima_ml_project/
 ```
 
 ---
+
+## 🌐 Interfaz web (5 pestañas + extras)
+
+| Pestaña | Contenido |
+|---------|-----------|
+| Predicción | 3 sliders BME280 + hora automática; resultado t+1h en vivo |
+| Pronóstico 7 días | tarjetas + gráfico Chart.js (reproducible) |
+| Métricas del modelo | R²/RMSE/MAE reales, importancias, HP de Optuna, baseline |
+| Mapa de zonas | Bogotá D.C. con 4 micro-zonas y predicciones en vivo |
+| El prototipo | qué es, cómo funciona, aplicabilidad y limitaciones |
+
+**Extras del header:**
+- **Badge de estado** clicable → panel de diagnóstico de la API
+- **🌙/☀️** tema claro/oscuro (con memoria)
+- **EN/ES** interfaz bilingüe (con memoria; el mapa se sincroniza)
 
 ## 📡 Datos reales de estaciones (pipeline en uso)
 
@@ -232,15 +247,28 @@ ninguna configuración de URL**.
 >
 > [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Juanmask327/clima-ml-project)
 
-### Opción A · Render (gratis, la más simple)
+### ⚠️ ¿La URL del túnel queda siempre visible?
 
-1. Sube el repositorio a GitHub.
-2. En [render.com](https://render.com) → **New** → **Blueprint**.
-3. Apunta al repositorio; Render lee `render.yaml` automáticamente.
-4. URL final: `https://clima-ml-api.onrender.com`
+**NO.** El túnel de Cloudflare es **temporal**:
+- Solo funciona mientras tu PC esté encendido
+- La URL **cambia en cada sesión** (`.\start_deploy.ps1` genera una nueva)
+- Se cae varias veces al día (sin garantía de uptime)
+
+**Lo permanente hoy** es el **repositorio GitHub**: cualquiera puede
+clonarlo y ejecutarlo. Para una **URL pública fija 24/7** (lo
+recomendado para la defensa) despliega en Render — el botón de arriba,
+~10 minutos con tu cuenta, y queda en `https://clima-ml-api.onrender.com`
+funcionando SIN tu PC.
+
+### Opción A · Render (gratis, la más simple) ← RECOMENDADA
+
+1. Crea cuenta en [render.com](https://render.com) (gratis, con GitHub).
+2. **New** → **Blueprint** → conecta el repo `Juanmask327/clima-ml-project`.
+3. Render lee `render.yaml` solo → URL fija: `https://clima-ml-api.onrender.com`
 
 > En el plan gratuito la app se duerme tras 15 min de inactividad;
-> la primera carga tarda ~1 min.
+> la primera carga tarda ~1 min en despertar. Para la defensa, abre
+> la URL 5 minutos antes de empezar.
 
 ### Opción B · Railway
 

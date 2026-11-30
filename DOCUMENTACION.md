@@ -237,8 +237,13 @@ altura de Bogotá).
 | Mapa de zonas | Bogotá D.C. con 4 micro-zonas y predicciones en vivo |
 | El prototipo | qué es, cómo funciona, aplicabilidad y limitaciones |
 
-El badge del header abre un **panel de diagnóstico** de la API (servidor,
-estado, arquitectura, horas, métricas, latencia).
+**Extras del header:**
+- Badge de estado clicable → **panel de diagnóstico** de la API
+  (servidor, arquitectura, horas, métricas, latencia).
+- **Tema claro/oscuro** con memoria (localStorage); el mapa lo recibe
+  por URL (`?tema=dark`).
+- **Interfaz bilingüe ES/EN** (~120 claves en `i18n.js`) con memoria;
+  el mapa se sincroniza (`?lang=en`).
 
 **Nota metodológica del mapa:** el modelo se entrenó con la red de 3
 estaciones; la diferenciación por zona requiere una estación en cada zona
@@ -253,10 +258,16 @@ típicas medidas por la red — no se inventan métricas por zona.
 - **Docker:** imagen con modelo embebido + healthcheck; `docker run -p
   8099:8000 clima-ml`.
 - **Público (temporal):** `.\start_deploy.ps1` — contenedor + túnel
-  Cloudflare (URL nueva por sesión).
-- **Cloud (configs incluidas):** `render.yaml` (botón de un clic en el
-  readme), `fly.toml`, `Procfile`, `Dockerfile`, `runtime.txt`.
+  Cloudflare. **⚠️ La URL cambia en cada sesión y solo vive mientras
+  el PC esté encendido.**
+- **Cloud (URL fija 24/7 — recomendado para la defensa):** `render.yaml`
+  (botón de un clic en el readme), `fly.toml`, `Procfile`, `Dockerfile`,
+  `runtime.txt`. Requiere login del autor en la plataforma elegida.
 - **CI/CD:** GitHub Actions — tests en cada push + imagen publicada en GHCR.
+
+> **Persistencia:** lo permanente hoy es el repositorio GitHub (código,
+> modelo y datos versionados). La URL pública fija se consigue con el
+> despliegue en Render (~10 min con cuenta gratuita).
 
 ---
 

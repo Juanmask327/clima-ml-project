@@ -1,7 +1,7 @@
 # 📋 Registro de trabajo · Predicción Climática ML
 
-> **Última actualización:** 27/11/2026
-> **Estado general:** ✅ Modelo entrenado con DATOS REALES de estaciones · 30/30 tests · desplegado
+> **Última actualización:** 30/11/2026 (fin de sesión)
+> **Estado general:** ✅ Bilingüe ES/EN · tema claro/oscuro · modelo real · 30/30 tests · mapa + presentación + docs de tesis
 
 ---
 
@@ -9,15 +9,16 @@
 
 | Elemento | Estado | Detalle |
 |----------|--------|---------|
-| App local | ✅ | http://localhost:8000/ |
-| App pública | ✅ | Túnel de Cloudflare (URL nueva en cada sesión; ver readme) |
+| App local | ✅ | http://localhost:8000/ (ES/EN · tema claro/oscuro) |
+| App pública | ⚠️ temporal | Túnel de Cloudflare (URL nueva por sesión; ver sección 6) |
 | Modelo | ✅ | **REAL**: 381 horas de 3 estaciones BME280, XGBoost |
 | API REST | ✅ | `/predict` `/forecast` `/model/info` `/health` (esquema temp/hum/pres + hora) |
-| Frontend | ✅ | 3 sliders reales + hora automática del navegador |
+| Frontend | ✅ | 5 pestañas (predicción, pronóstico, métricas, mapa, prototipo) + badge de diagnóstico + bilingüe + tema |
 | Tests | ✅ | 30/30 (`pytest backend/tests/`) |
 | Docker | ✅ | Imagen con modelo real embebido + healthcheck |
 | CI/CD | ✅ | Tests + imagen en GHCR (GitHub Actions) |
 | Git | ✅ | Commits al día, árbol limpio |
+| Material de tesis | ✅ | 10 figuras + notebook EDA + DOCUMENTACION.md + presentación 15 diapositivas |
 
 **Repositorio:** https://github.com/Juanmask327/clima-ml-project
 
@@ -197,7 +198,27 @@ a que el canvas tenga tamaño real (`whenCanvasReady()`).
 3. ✅ **Holdout temporal: RMSE 1.892 vs persistencia 2.232 (+15 %)**
    en 76 horas finales nunca vistas — el número más defendible
    de la tesis; en TRAIN el stacking ganó la selección y se mantuvo
-4. ✅ `shap==0.54.1` en Requirements-dev
+4. ✅ Badge de estado clicable → panel de diagnóstico en vivo de la
+   API (servidor, modelo, horas, métricas, latencia, re-comprobación)
+   + fix de cache de assets (versionados ?v=)
+5. ✅ Pestaña "El prototipo": qué es, cómo funciona (pipeline 4 pasos),
+   rigor metodológico, 6 casos de aplicabilidad real y limitaciones
+   honestas — pensada para el comité que abre la URL
+6. ✅ **Mapa geoespacial de Bogotá integrado** (4 micro-zonas, del usuario):
+   reescrito con honestidad científica (métricas reales en vivo de
+   /model/info, predicciones reales por zona, nota metodológica
+   "una estación por zona = trabajo futuro", TimeSeriesSplit en vez
+   de K-Fold) + integrado como 5ª pestaña (iframe con carga diferida)
+7. ✅ `DOCUMENTACION.md` (documento técnico, 14 secciones) +
+   **presentación de tesis: 15 diapositivas, 4 figuras incrustadas,
+   generador reproducible** (`docs/presentacion/`)
+8. ✅ **Tema claro/oscuro con botón + memoria** (localStorage; el mapa
+   lo recibe por URL ?tema=dark)
+9. ✅ **Interfaz bilingüe ES/EN con botón + memoria** (~120 claves,
+   `i18n.js`; mapa vía ?lang=en; re-render sin repetir peticiones)
+   + fix: importancias reales desde el arranque en la pestaña
+   Predicción (antes quedaba la cuadrícula sintética vieja)
+10. ✅ `python-pptx==1.0.2` en Requirements-dev
 
 ### Sesión del 27/11/2026 — **INTEGRACIÓN DE DATOS REALES** 🎯
 1. ✅ Parser de los 4 dumps crudos de estaciones (3 SQL phpMyAdmin +
@@ -310,7 +331,7 @@ python backend/model/train_model.py          # entrena (detecta modo real)
 
 Los túneles rápidos de Cloudflare **generan una URL nueva en cada
 sesión** (y expiran con reinicios/desconexiones del equipo). La última
-fue `modelling-buffalo-adapter-favors.trycloudflare.com`, pero NO hay
+fue `rail-considers-buys-critics.trycloudflare.com`, pero NO hay
 que memorizarla:
 
 ```powershell
@@ -321,6 +342,36 @@ que memorizarla:
 > equipo esté encendido, sin garantía de uptime. Para URL fija hay que
 > iniciar sesión en Render / Railway / Fly.io (pendiente, requiere tu
 > login).
+
+### ❓ ¿La web queda SIEMPRE visible o hay que hacer algo?
+
+**Respuesta corta: NO queda siempre visible con lo que hay hoy.**
+
+| Escenario | Qué pasa con la URL pública |
+|-----------|------------------------------|
+| El PC se apaga / reinicia | La URL muere; al volver hay que correr `.\start_deploy.ps1` y **sale una URL nueva** |
+| El túnel se cae (pasa varias veces al día) | La URL muere hasta relanzar el script → URL nueva |
+| Alguien guarda la URL de ayer | Ya no funciona — cada sesión genera otra |
+
+**Lo que sí queda siempre:**
+- El **repositorio GitHub** (permanente): código, modelo, datos, docs,
+  presentación — cualquiera puede clonarlo y correrlo.
+- La **app local**: mientras el PC esté encendido, `uvicorn` sirve
+  `http://localhost:8000/`.
+
+**Para URL permanente (recomendado para la defensa de la tesis):**
+
+1. **Render (gratis, ~10 min)**: crea cuenta en render.com →
+   "New" → "Blueprint" → conecta el repo `Juanmask327/clima-ml-project` →
+   Render lee `render.yaml` solo → URL fija tipo
+   `https://clima-ml-api.onrender.com` que funciona 24/7 sin tu PC.
+   *Nota: el plan gratis duerme tras 15 min sin visitas (la primera
+   carga tarda ~1 min en despertar).*
+2. **Fly.io / Railway**: `fly deploy` o `railway up` (configs ya listas).
+3. **Túnel con nombre de Cloudflare**: requiere cuenta + dominio propio.
+
+**Todo esto ya está preparado en el repo** — solo falta TU login en
+la plataforma elegida (no lo puedo hacer yo).
 
 ---
 
