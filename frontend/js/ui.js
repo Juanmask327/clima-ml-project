@@ -17,10 +17,45 @@ let modelInfoLoaded   = false;   // /model/info ya cargado
 let apiAvailable      = null;    // null=desconocido, true/false
 
 // ============================================================
+//  TEMA CLARO / OSCURO (botón del header)
+// ============================================================
+// Preferencia en localStorage; si no hay, se usa la del sistema.
+// El atributo data-theme en <html> activa las variables oscuras.
+
+function initTheme() {
+  const guardada = localStorage.getItem('theme');
+  const oscura   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  aplicarTema(guardada || (oscura ? 'dark' : 'light'), false);
+}
+
+function aplicarTema(tema, sincronizarMapa = true) {
+  document.documentElement.dataset.theme = tema;
+  localStorage.setItem('theme', tema);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = tema === 'dark' ? '☀️' : '🌙';
+    btn.title = tema === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  }
+  // El mapa (iframe) tiene su propio CSS: se le pasa el tema por URL
+  if (sincronizarMapa) {
+    const frame = document.getElementById('mapa-frame');
+    if (frame && frame.src) {
+      frame.src = '/mapa/' + (tema === 'dark' ? '?tema=dark' : '');
+    }
+  }
+}
+
+function toggleTheme() {
+  const actual = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  aplicarTema(actual === 'dark' ? 'light' : 'dark');
+}
+
+// ============================================================
 //  INICIALIZACIÓN
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initTheme();                              // tema antes de pintar nada
   // Primero se comprueba la API: si no, predict() cae al modo
   // local simulado y la UI lo indica en el badge.
   await probeApi();
@@ -156,8 +191,12 @@ function switchTab(tab, btn) {
   if (tab === 'mapa') {
     // Carga diferida del mapa: el iframe solo se llena al abrir
     // la pestaña por primera vez (evita peso en la carga inicial).
+    // Se le pasa el tema activo por URL (el mapa tiene su propio CSS).
     const frame = document.getElementById('mapa-frame');
-    if (frame && !frame.src) frame.src = '/mapa/';
+    if (frame && !frame.src) {
+      const oscuro = document.documentElement.dataset.theme === 'dark';
+      frame.src = '/mapa/' + (oscuro ? '?tema=dark' : '');
+    }
   }
 }
 

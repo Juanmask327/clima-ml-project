@@ -38,16 +38,16 @@
   --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:           #1a1a18;
-    --bg-card:      #222220;
-    --bg-secondary: #2a2a28;
-    --text-primary: #f0efe8;
-    --text-secondary:#b4b2a9;
-    --border:       rgba(255,255,255,0.10);
-    --border-md:    rgba(255,255,255,0.18);
-  }
+/* Tema oscuro del mapa: controlado por el prototipo padre vía
+   ?tema=dark (el iframe se recarga con el parámetro). */
+:root[data-theme="dark"] {
+  --bg:           #1a1a18;
+  --bg-card:      #222220;
+  --bg-secondary: #2a2a28;
+  --text-primary: #f0efe8;
+  --text-secondary:#b4b2a9;
+  --border:       rgba(255,255,255,0.10);
+  --border-md:    rgba(255,255,255,0.18);
 }
 
 /* --- Base -------------------------------------------------- */

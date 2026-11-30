@@ -31,17 +31,18 @@
   --font-sans:  system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg:              #1c1c1a;
-    --color-bg-secondary:    #252523;
-    --color-bg-info:         #0c447c;
-    --color-text-primary:    #f0efe8;
-    --color-text-secondary:  #b4b2a9;
-    --color-border:          rgba(255,255,255,0.12);
-    --color-border-secondary:rgba(255,255,255,0.22);
-    --color-text-info:       #b5d4f4;
-  }
+/* --- Tema oscuro: controlado por botón (data-theme) ---------
+   El botón del header pone data-theme="dark" en <html>; el sistema
+   solo se usa como valor inicial si no hay preferencia guardada. */
+:root[data-theme="dark"] {
+  --color-bg:              #1c1c1a;
+  --color-bg-secondary:    #252523;
+  --color-bg-info:         #0c447c;
+  --color-text-primary:    #f0efe8;
+  --color-text-secondary:  #b4b2a9;
+  --color-border:          rgba(255,255,255,0.12);
+  --color-border-secondary:rgba(255,255,255,0.22);
+  --color-text-info:       #b5d4f4;
 }
 
 /* --- Base layout ------------------------------------------- */
@@ -333,11 +334,29 @@ table td:last-child { text-align: right; font-weight: 500; }
 }
 .ap-refresh:hover { background: var(--color-bg); }
 
-@media (prefers-color-scheme: dark) {
-  .api-status.api-ok { background: #123528; color: #6fd7b4; }
-  .api-status.api-degraded { background: #3a2c12; color: #e5b877; }
-  .api-panel { background: var(--color-bg-elevated, #1e1e22); }
+[data-theme="dark"] .api-status.api-ok { background: #123528; color: #6fd7b4; }
+[data-theme="dark"] .api-status.api-degraded { background: #3a2c12; color: #e5b877; }
+[data-theme="dark"] .api-panel { background: #1e1e22; }
+
+/* --- Botón de tema (claro/oscuro) --------------------------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  margin-top: 8px;
+  margin-left: 8px;
+  border: 0.5px solid var(--color-border-secondary);
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  user-select: none;
 }
+.theme-toggle:hover  { opacity: 0.85; transform: scale(1.06); }
+.theme-toggle:focus  { outline: 2px solid var(--color-border); outline-offset: 2px; }
 
 /* --- Metrics source note ------------------------------------ */
 .metrics-source {

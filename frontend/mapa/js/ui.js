@@ -36,6 +36,11 @@ async function apiFetch(path, opts = {}) {
 
 /* ── Init ───────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', async () => {
+  // Tema: lo controla el prototipo padre vía ?tema=dark
+  if (new URLSearchParams(location.search).get('tema') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+  }
+
   buildZoneList();
   buildZoneSelector();
   await cargarModelo();

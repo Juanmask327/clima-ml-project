@@ -9,8 +9,8 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 
-  <!-- Estilos del proyecto (v=30.3: bump al cambiar assets) -->
-  <link rel="stylesheet" href="/css/styles.css?v=30.3" />
+  <!-- Estilos del proyecto (v=30.4: bump al cambiar assets) -->
+  <link rel="stylesheet" href="/css/styles.css?v=30.4" />
 </head>
 <body>
 <div class="app">
@@ -28,6 +28,11 @@
       <span class="api-status" id="api-status" role="button" tabindex="0"
             title="Ver diagnóstico de la conexión"
             onclick="toggleApiPanel()">● Comprobando API…</span>
+
+      <!-- Botón de tema claro/oscuro -->
+      <button class="theme-toggle" id="theme-toggle" role="button"
+              tabindex="0" title="Cambiar tema claro/oscuro"
+              onclick="toggleTheme()">🌙</button>
 
       <!-- Panel de diagnóstico (se abre al pulsar el badge) -->
       <div class="api-panel" id="api-panel" style="display:none;">
@@ -461,8 +466,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
 <!-- ── Módulos del proyecto (orden importa; versionar tras cambios) ── -->
-<script src="/js/model.js?v=30.3"></script>
-<script src="/js/ui.js?v=30.3"></script>
+<script src="/js/model.js?v=30.4"></script>
+<script src="/js/ui.js?v=30.4"></script>
 
 </body>
 </html>
