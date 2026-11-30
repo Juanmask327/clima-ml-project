@@ -139,7 +139,7 @@ document.addEventListener('click', (ev) => {
  * @param {HTMLElement} btn - Botón que disparó el evento
  */
 function switchTab(tab, btn) {
-  ['predict', 'forecast', 'model'].forEach(t => {
+  ['predict', 'forecast', 'model', 'prototipo'].forEach(t => {
     const el = document.getElementById('tab-' + t);
     if (el) el.style.display = t === tab ? '' : 'none';
   });

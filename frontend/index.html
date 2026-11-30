@@ -9,8 +9,8 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 
-  <!-- Estilos del proyecto (v=30.1: bump al cambiar assets) -->
-  <link rel="stylesheet" href="/css/styles.css?v=30.1" />
+  <!-- Estilos del proyecto (v=30.2: bump al cambiar assets) -->
+  <link rel="stylesheet" href="/css/styles.css?v=30.2" />
 </head>
 <body>
 <div class="app">
@@ -59,6 +59,7 @@
     <button class="tab-btn active" onclick="switchTab('predict', this)">Predicción</button>
     <button class="tab-btn"        onclick="switchTab('forecast', this)">Pronóstico 7 días</button>
     <button class="tab-btn"        onclick="switchTab('model', this)">Métricas del modelo</button>
+    <button class="tab-btn"        onclick="switchTab('prototipo', this)">El prototipo</button>
   </div>
 
   <!-- ══════════════════════════════════════════════
@@ -276,14 +277,167 @@
 
   </div><!-- /tab-model -->
 
+  <!-- ══════════════════════════════════════════════
+       TAB 4: EL PROTOTIPO Y SU APLICABILIDAD
+  ══════════════════════════════════════════════ -->
+  <div id="tab-prototipo" style="display:none;">
+
+    <div class="section-title">¿Qué es este prototipo?</div>
+    <div class="card" style="margin-bottom:10px;">
+      <div style="font-size:14px;line-height:1.8;">
+        Un sistema de <strong>predicción de temperatura a una hora vista</strong>
+        por micro-zona climática. Funciona con <strong>datos reales</strong>
+        medidos por estaciones Raspberry Pi con sensor BME280
+        (temperatura, humedad y presión), aprende los patrones locales —
+        sobre todo el ciclo diario — y sirve la predicción como API y
+        aplicación web.
+      </div>
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-top:8px;">
+        Es el prototipo funcional de un trabajo de tesis doctoral:
+        todo el pipeline (ingesta → modelo → API → interfaz) es
+        reproducible y está versionado en GitHub.
+      </div>
+    </div>
+
+    <div class="section-title">Cómo funciona</div>
+    <div class="card" style="margin-bottom:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;font-size:12px;">
+        <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
+          <strong>1 · Estaciones</strong><br>
+          Raspberry Pi + BME280 registran cada 5 s: temperatura, humedad y presión.
+        </div>
+        <div style="align-self:center;color:var(--color-text-secondary);">→</div>
+        <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
+          <strong>2 · Datos</strong><br>
+          432.829 registros se agregan a 381 horas limpias y se define el objetivo:
+          la temperatura de la siguiente hora.
+        </div>
+        <div style="align-self:center;color:var(--color-text-secondary);">→</div>
+        <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
+          <strong>3 · Modelo</strong><br>
+          XGBoost optimizado (Optuna) con 7 features: las 3 medidas + ciclo
+          horario + derivadas de humedad.
+        </div>
+        <div style="align-self:center;color:var(--color-text-secondary);">→</div>
+        <div style="flex:1;min-width:140px;padding:10px;background:var(--color-bg-secondary);border-radius:8px;">
+          <strong>4 · Servicio</strong><br>
+          API REST (FastAPI) + esta interfaz. El pronóstico y las métricas
+          se sirven en vivo.
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-bottom:14px;">
+      <i class="ti ti-flask" style="margin-top:1px;flex-shrink:0;"></i>
+      <span>
+        <strong>Rigor metodológico:</strong> validación con series temporales
+        (sin fuga de información), comparación honesta contra el baseline de
+        persistencia y contra un stacking ensemble, y prueba final en 76 horas
+        <em>nunca vistas</em>: RMSE 1,89 °C frente a 2,23 °C del baseline
+        (<strong>15 % mejor</strong>).
+      </span>
+    </div>
+
+    <div class="section-title">Aplicabilidad en el mundo real</div>
+    <div class="feature-grid" style="margin-bottom:10px;">
+
+      <div class="card">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
+          <i class="ti ti-plant"></i> Agricultura
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+          Alerta temprana de <strong>heladas</strong> a una hora vista para activar
+          riego protectivo o cubiertas en cultivos sensibles. La humedad y la
+          caída nocturna de temperatura son señales que el modelo ya usa.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
+          <i class="ti ti-building-community"></i> Ciudades inteligentes
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+          Mapas de <strong>micro-climas urbanos</strong>: cada estación cubre su
+          entorno inmediato (islas de calor, corredores de viento) — la escala
+          exacta que los pronósticos regionales no resuelven.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
+          <i class="ti ti-heartbeat"></i> Salud pública
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+          Aviso anticipado de <strong>olas de calor locales</strong> para proteger
+          a poblaciones vulnerables (adultos mayores, trabajo exterior) con
+          antelación suficiente para actuar.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
+          <i class="ti ti-bolt"></i> Energía
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+          La temperatura horaria anticipa la <strong>demanda de climatización</strong>
+          por zona — útil para edificios con gestión energética y para redes de
+          distribución locales.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
+          <i class="ti ti-calendar-event"></i> Eventos y obra civil
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+          Decisiones operativas al aire libre: <strong>montajes, deportes,
+          construcción</strong>. Una hora de margen basta para reprogramar
+          tareas sensibles a la lluvia o al viento.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">
+          <i class="ti ti-devices"></i> IoT e ingesta continua
+        </div>
+        <div style="font-size:12.5px;color:var(--color-text-secondary);line-height:1.6;">
+          El pipeline acepta <strong>nuevos datos por comando único</strong>
+          (<code>actualizar_datos.ps1</code>). Con ingesta continua
+          (MQTT/InfluxDB) el mismo esquema escala a operación 24/7.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-title">Limitaciones actuales y camino a producción</div>
+    <div class="card" style="margin-bottom:10px;">
+      <div style="font-size:12.5px;line-height:1.7;color:var(--color-text-secondary);">
+        <strong>Lo que limita al prototipo hoy</strong>
+        — la cobertura de muestreo (17 días en 19 meses, 3 estaciones en
+        altura) acota las métricas; el margen sobre el baseline es real
+        pero estrecho; las probabilidades de lluvia son heurísticas, no
+        salida del modelo.
+      </div>
+      <div style="font-size:12.5px;line-height:1.7;margin-top:8px;">
+        <strong>Para operación real</strong>
+        se necesita: red de estaciones con muestreo continuo, ingesta en vivo
+        (MQTT → base de datos), re-entrenamiento periódico automático y
+        validación operativa extendida. La arquitectura de este prototipo
+        —pipeline reproducible, validación temporal honesta, selección de
+        modelo por CV— está diseñada exactamente para ese escalado.
+      </div>
+    </div>
+
+  </div><!-- /tab-prototipo -->
+
 </div><!-- /app -->
 
 <!-- ── Librerías externas ── -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
 <!-- ── Módulos del proyecto (orden importa; versionar tras cambios) ── -->
-<script src="/js/model.js?v=30.1"></script>
-<script src="/js/ui.js?v=30.1"></script>
+<script src="/js/model.js?v=30.2"></script>
+<script src="/js/ui.js?v=30.2"></script>
 
 </body>
 </html>
