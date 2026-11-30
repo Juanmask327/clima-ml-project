@@ -9,8 +9,8 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 
-  <!-- Estilos del proyecto (v=30.2: bump al cambiar assets) -->
-  <link rel="stylesheet" href="/css/styles.css?v=30.2" />
+  <!-- Estilos del proyecto (v=30.3: bump al cambiar assets) -->
+  <link rel="stylesheet" href="/css/styles.css?v=30.3" />
 </head>
 <body>
 <div class="app">
@@ -59,6 +59,7 @@
     <button class="tab-btn active" onclick="switchTab('predict', this)">Predicción</button>
     <button class="tab-btn"        onclick="switchTab('forecast', this)">Pronóstico 7 días</button>
     <button class="tab-btn"        onclick="switchTab('model', this)">Métricas del modelo</button>
+    <button class="tab-btn"        onclick="switchTab('mapa', this)">Mapa de zonas</button>
     <button class="tab-btn"        onclick="switchTab('prototipo', this)">El prototipo</button>
   </div>
 
@@ -278,7 +279,31 @@
   </div><!-- /tab-model -->
 
   <!-- ══════════════════════════════════════════════
-       TAB 4: EL PROTOTIPO Y SU APLICABILIDAD
+       TAB 4: MAPA DE MICRO-ZONAS (Bogotá)
+  ══════════════════════════════════════════════ -->
+  <div id="tab-mapa" style="display:none;">
+
+    <div class="section-title">Mapa geoespacial · micro-zonas de Bogotá D.C.</div>
+    <div class="info-box" style="margin-bottom:10px;">
+      <i class="ti ti-map-pin" style="margin-top:1px;flex-shrink:0;"></i>
+      <span>
+        Área de estudio de la tesis (4 micro-zonas). Las predicciones se
+        calculan <strong>en vivo</strong> con el modelo entrenado sobre las
+        condiciones típicas medidas por la red de estaciones BME280.
+        También se puede abrir directo en <a href="/mapa/" target="_blank" style="color:var(--color-primary,#185FA5);">/mapa/</a>.
+      </span>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <iframe id="mapa-frame" title="Mapa de micro-zonas climáticas de Bogotá"
+              style="width:100%;height:960px;border:0;display:block;"
+              loading="lazy"></iframe>
+    </div>
+
+  </div><!-- /tab-mapa -->
+
+  <!-- ══════════════════════════════════════════════
+       TAB 5: EL PROTOTIPO Y SU APLICABILIDAD
   ══════════════════════════════════════════════ -->
   <div id="tab-prototipo" style="display:none;">
 
@@ -436,8 +461,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
 <!-- ── Módulos del proyecto (orden importa; versionar tras cambios) ── -->
-<script src="/js/model.js?v=30.2"></script>
-<script src="/js/ui.js?v=30.2"></script>
+<script src="/js/model.js?v=30.3"></script>
+<script src="/js/ui.js?v=30.3"></script>
 
 </body>
 </html>

@@ -139,7 +139,7 @@ document.addEventListener('click', (ev) => {
  * @param {HTMLElement} btn - Botón que disparó el evento
  */
 function switchTab(tab, btn) {
-  ['predict', 'forecast', 'model', 'prototipo'].forEach(t => {
+  ['predict', 'forecast', 'model', 'mapa', 'prototipo'].forEach(t => {
     const el = document.getElementById('tab-' + t);
     if (el) el.style.display = t === tab ? '' : 'none';
   });
@@ -152,6 +152,12 @@ function switchTab(tab, btn) {
   }
   if (tab === 'model') {
     loadModelInfo().catch(err => console.error('[ModelInfo]', err));
+  }
+  if (tab === 'mapa') {
+    // Carga diferida del mapa: el iframe solo se llena al abrir
+    // la pestaña por primera vez (evita peso en la carga inicial).
+    const frame = document.getElementById('mapa-frame');
+    if (frame && !frame.src) frame.src = '/mapa/';
   }
 }
 
