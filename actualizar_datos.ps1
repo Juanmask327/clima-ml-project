@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # PREDICCIÓN CLIMÁTICA ML · Actualización con nuevos datos
 # ============================================================
 # Incorpora NUEVOS datos capturados por las estaciones:

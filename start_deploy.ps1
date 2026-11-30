@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # PREDICCIÓN CLIMÁTICA ML · Arranque del despliegue local
 # ============================================================
 # Levanta la app (contenedor Docker) y la publica en Internet
