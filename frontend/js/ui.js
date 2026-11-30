@@ -56,6 +56,80 @@ function setApiStatus(state) {
 }
 
 // ============================================================
+//  PANEL DE DIAGNÓSTICO DE LA API (badge clicable)
+// ============================================================
+
+/**
+ * Abre/cierra el panel de diagnóstico del header.
+ * @param {boolean|Event} [forzar] - true abre, false cierra,
+ *        sin argumento alterna.
+ */
+function toggleApiPanel(forzar) {
+  const panel = document.getElementById('api-panel');
+  if (!panel) return;
+  const abrir = typeof forzar === 'boolean' ? forzar
+              : panel.style.display === 'none';
+  panel.style.display = abrir ? '' : 'none';
+  if (abrir) loadApiDiagnostics();
+}
+
+/**
+ * Carga el diagnóstico en vivo: /health + /model/info con medición
+ * de latencia. Si la API no responde, lo indica claramente.
+ */
+async function loadApiDiagnostics() {
+  const set = (id, v) => setEl(id, String(v));
+  set('ap-server', window.location.origin);
+  setEl('ap-estado', '…');
+
+  const t0 = performance.now();
+  let health = null, info = null;
+  try {
+    health = await apiFetch('/health').then(r => r.json());
+  } catch (err) {
+    health = null;
+  }
+  const latencia = Math.round(performance.now() - t0);
+
+  if (!health) {
+    setEl('ap-estado', '✗ Sin conexión');
+    set('ap-modelo', '—'); set('ap-modo', '—');
+    set('ap-muestras', '—'); set('ap-metricas', '—');
+    set('ap-latencia', 'sin respuesta');
+    return;
+  }
+
+  try {
+    info = await apiFetch('/model/info').then(r => r.json());
+  } catch { info = null; }
+
+  const cargado = health.model_loaded;
+  setEl('ap-estado', cargado ? '✓ En línea' : '⚠ Sin modelo');
+
+  if (info) {
+    const esReal = info.mode === 'real';
+    set('ap-modelo', info.arch === 'xgb' ? 'XGBoost' : 'Stacking');
+    set('ap-modo', esReal ? 'Datos reales de estaciones BME280' : 'Datos sintéticos');
+    set('ap-muestras', `${info.n_samples.toLocaleString('es')} horas`);
+    set('ap-metricas', `R² ${info.r2_score.toFixed(3)} · RMSE ${info.rmse.toFixed(2)}°C`);
+  } else {
+    set('ap-modelo', '—'); set('ap-modo', '—');
+    set('ap-muestras', '—'); set('ap-metricas', '—');
+  }
+  set('ap-latencia', `${latencia} ms`);
+}
+
+// Cierra el panel al hacer clic fuera de él
+document.addEventListener('click', (ev) => {
+  const panel = document.getElementById('api-panel');
+  if (!panel || panel.style.display === 'none') return;
+  const wrap = document.querySelector('.api-status-wrap');
+  if (wrap && !wrap.contains(ev.target)) {
+    panel.style.display = 'none';
+  }
+});
+
+// ============================================================
 //  CONTROL DE TABS
 // ============================================================
 

@@ -278,14 +278,65 @@ table td:last-child { text-align: right; font-weight: 500; }
   margin-left: 6px;
   border: 0.5px solid var(--color-border-secondary);
   color: var(--color-text-secondary);
+  cursor: pointer;                 /* clicable: abre el diagnóstico */
+  user-select: none;
+  transition: opacity 0.15s ease;
 }
+.api-status:hover   { opacity: 0.85; }
+.api-status:focus   { outline: 2px solid var(--color-border); outline-offset: 2px; }
 .api-status.api-ok       { background: #e5f6ef; color: #0F6E56; border-color: transparent; }
 .api-status.api-degraded { background: #fdf3e3; color: #854F0B; border-color: transparent; }
 .api-status.api-off      { background: var(--color-bg-secondary); color: var(--color-text-secondary); }
 
+/* --- Panel de diagnóstico de la API ------------------------ */
+.api-status-wrap { position: relative; display: inline-flex; }
+.api-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: 280px;
+  background: var(--color-bg-elevated, #fff);
+  border: 0.5px solid var(--color-border);
+  border-radius: var(--radius-lg, 10px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+  padding: 10px 12px 12px;
+  font-size: 12px;
+  color: var(--color-text);
+}
+.ap-title {
+  display: flex; align-items: center; gap: 6px;
+  font-weight: 600; font-size: 12px; margin-bottom: 8px;
+}
+.ap-close {
+  margin-left: auto; border: 0; background: transparent;
+  color: var(--color-text-secondary); cursor: pointer;
+  font-size: 12px; padding: 2px 4px; border-radius: 4px;
+}
+.ap-close:hover { background: var(--color-bg-secondary); }
+.ap-row {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 4px 0; border-bottom: 1px dashed var(--color-border-secondary);
+}
+.ap-row:last-of-type { border-bottom: 0; }
+.ap-row > span:first-child { color: var(--color-text-secondary); }
+.ap-row code {
+  font-size: 11px; max-width: 160px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.ap-refresh {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; margin-top: 10px; padding: 6px 0;
+  border: 0.5px solid var(--color-border); border-radius: var(--radius-md, 8px);
+  background: var(--color-bg-secondary); color: var(--color-text);
+  font-size: 12px; cursor: pointer;
+}
+.ap-refresh:hover { background: var(--color-bg); }
+
 @media (prefers-color-scheme: dark) {
   .api-status.api-ok { background: #123528; color: #6fd7b4; }
   .api-status.api-degraded { background: #3a2c12; color: #e5b877; }
+  .api-panel { background: var(--color-bg-elevated, #1e1e22); }
 }
 
 /* --- Metrics source note ------------------------------------ */

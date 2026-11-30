@@ -9,8 +9,8 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 
-  <!-- Estilos del proyecto -->
-  <link rel="stylesheet" href="/css/styles.css" />
+  <!-- Estilos del proyecto (v=30.1: bump al cambiar assets) -->
+  <link rel="stylesheet" href="/css/styles.css?v=30.1" />
 </head>
 <body>
 <div class="app">
@@ -24,7 +24,32 @@
     <span class="model-badge">
       <i class="ti ti-cpu"></i> Entrenado con datos reales de estaciones BME280
     </span>
-    <span class="api-status" id="api-status">● Comprobando API…</span>
+    <div class="api-status-wrap">
+      <span class="api-status" id="api-status" role="button" tabindex="0"
+            title="Ver diagnóstico de la conexión"
+            onclick="toggleApiPanel()">● Comprobando API…</span>
+
+      <!-- Panel de diagnóstico (se abre al pulsar el badge) -->
+      <div class="api-panel" id="api-panel" style="display:none;">
+        <div class="ap-title">
+          <i class="ti ti-radar-2"></i> Diagnóstico de la API
+          <button class="ap-close" onclick="toggleApiPanel(false)"
+                  title="Cerrar">✕</button>
+        </div>
+        <div id="api-panel-body">
+          <div class="ap-row"><span>Servidor</span><code id="ap-server">—</code></div>
+          <div class="ap-row"><span>Estado</span><span id="ap-estado">…</span></div>
+          <div class="ap-row"><span>Modelo</span><span id="ap-modelo">…</span></div>
+          <div class="ap-row"><span>Entrenado con</span><span id="ap-modo">…</span></div>
+          <div class="ap-row"><span>Muestras</span><span id="ap-muestras">…</span></div>
+          <div class="ap-row"><span>R² / RMSE</span><span id="ap-metricas">…</span></div>
+          <div class="ap-row"><span>Latencia</span><span id="ap-latencia">…</span></div>
+          <button class="ap-refresh" onclick="loadApiDiagnostics()">
+            <i class="ti ti-refresh"></i> Volver a comprobar
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ══════════════════════════════════════════════
@@ -256,9 +281,9 @@
 <!-- ── Librerías externas ── -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 
-<!-- ── Módulos del proyecto (orden importa) ── -->
-<script src="/js/model.js"></script>
-<script src="/js/ui.js"></script>
+<!-- ── Módulos del proyecto (orden importa; versionar tras cambios) ── -->
+<script src="/js/model.js?v=30.1"></script>
+<script src="/js/ui.js?v=30.1"></script>
 
 </body>
 </html>
