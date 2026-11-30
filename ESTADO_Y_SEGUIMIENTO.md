@@ -281,6 +281,15 @@ python backend/data/prepare_real_dataset.py  # → weather_data.csv horario
 python backend/model/train_model.py          # entrena (detecta modo real)
 ```
 
+**O con un solo comando** (incluye reinicio de API + Docker):
+
+```powershell
+.\actualizar_datos.ps1            # añade -SinDocker para saltar el contenedor
+```
+
+> El parser **deduplica automáticamente**: puedes exportar el MySQL
+> completo (viejos + nuevos) sin preocuparte por solapes.
+
 ---
 
 ## 6. Despliegue

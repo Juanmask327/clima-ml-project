@@ -71,7 +71,30 @@ backend/data/weather_data.csv   (381 horas válidas, 17 días de muestreo)
 backend/model/train_model.py    (detecta el esquema real y entrena)
 ```
 
-Reproducir todo el pipeline:
+### 🆕 Incorporar NUEVOS datos capturados
+
+Cuando las estaciones registren más días, meterlos al aplicativo es
+**copia + un comando**:
+
+1. **Exporta** de phpMyAdmin (o del sistema de las estaciones) los
+   dumps: `estacion_X.sql` / `.csv`
+2. **Copia** los archivos en `backend/data/` — pueden reemplazar los
+   viejos (export completo) o sumarse como archivos nuevos
+3. **Ejecuta** desde la raíz del proyecto:
+
+```powershell
+.\actualizar_datos.ps1
+```
+
+Ese solo comando: parsea los dumps (**deduplica automáticamente**
+exports solapados), agrega por hora, re-entrena (Optuna + selección
+de arquitectura), reinicia la API y reconstruye el contenedor Docker
+para que el túnel público sirva el modelo nuevo. Con `-SinDocker`
+salta el paso del contenedor.
+
+> Los tres pasos también se pueden ejecutar a mano (ver abajo).
+
+Reproducir todo el pipeline manualmente:
 
 ```bash
 python backend/data/parse_stations.py

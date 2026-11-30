@@ -78,7 +78,11 @@ def main():
     all_records: list[tuple] = []
 
     for f in sorted(DATA_DIR.iterdir()):
-        if f.name == 'weather_data.csv' or f.name.startswith('weather_data_real'):
+        if (f.name == 'weather_data.csv' or f.name == 'weather_data_synth.csv'
+                or f.name.startswith('weather_data_real')):
+            continue
+        # Solo se procesan los dumps crudos de las estaciones
+        if not f.name.lower().startswith(('estacion', 'rasberry')):
             continue
         try:
             if f.suffix.lower() == '.sql':
@@ -107,6 +111,19 @@ def main():
         df[c] = pd.to_numeric(df[c], errors='coerce')
     df['time'] = pd.to_datetime(df['time'], errors='coerce')
     df = df.dropna()
+
+    # ── Deduplicación ────────────────────────────────────────
+    # Si se vuelven a exportar dumps que solapan con los anteriores
+    # (p. ej. un export completo del MySQL con datos viejos+new),
+    # las lecturas repetidas exactas se eliminan aquí.
+    n_antes = len(df)
+    df = df.drop_duplicates(subset=['estacion', 'time', 'temp_actual',
+                                    'presion', 'humedad'],
+                            keep='first')
+    if len(df) < n_antes:
+        print(f"\n  Deduplicación: {n_antes:,} → {len(df):,} "
+              f"(se eliminaron {n_antes - len(df):,} registros repetidos "
+              f"de exports solapados)")
 
     print(f"\n  Total: {len(df):,} registros de {df['estacion'].nunique()} estaciones")
 
