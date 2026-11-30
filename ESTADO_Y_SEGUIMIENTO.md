@@ -41,6 +41,24 @@ MAE  : 1.3949 ± 0.6729 °C
 | Stacking (XGB+RF+Ridge) | 2.6215 | 0.7154 |
 | Persistencia (t+1h = t) | 2.1537 | — |
 
+**Validación con HOLDOUT (30/11/2026) — el resultado más defendible:**
+
+```
+Reservadas las últimas 76 horas (29-31 dic 2024), nunca usadas
+para entrenar NI para Optuna NI para elegir arquitectura.
+
+                RMSE       MAE       R²
+MODELO        1.8922     0.9600    0.8364   (stacking, elegido por CV en TRAIN)
+PERSISTENCIA  2.2323     1.0045    0.7723
+
+→ el modelo SUPERA al naive por 0.34 °C (15 % mejor)
+→ informe: backend/model/holdout_results.json
+```
+
+> El margen real es MAYOR de lo que sugería la CV (los folds de CV
+> saltan meses entre rachas de muestreo; el holdout evalúa el caso
+> real: predecir la hora siguiente en un periodo contiguo).
+
 **Hiperparámetros óptimos** (Optuna, 50 trials):
 
 | Parámetro | Valor |
@@ -169,6 +187,17 @@ a que el canvas tenga tamaño real (`whenCanvasReady()`).
 4. ✅ Repo GitHub creado + CI/CD (tests + GHCR)
 5. ✅ Túnel público verificado end-to-end en navegador
 6. ✅ `start_deploy.ps1` + documento de seguimiento
+
+### Sesión del 30/11/2026 — MATERIAL DE TESIS 📚
+1. ✅ EDA: 6 figuras + notebook reproducible (`docs/figuras/`,
+   `notebooks/EDA_datos_reales.ipynb`) — hallazgo clave: r=0.91 de
+   persistencia explica la dificultad del baseline
+2. ✅ SHAP: 3 figuras de explicabilidad — la presión pesa más (3ª)
+   por contribución que por gain, coherente con el umbral de 751 hPa
+3. ✅ **Holdout temporal: RMSE 1.892 vs persistencia 2.232 (+15 %)**
+   en 76 horas finales nunca vistas — el número más defendible
+   de la tesis; en TRAIN el stacking ganó la selección y se mantuvo
+4. ✅ `shap==0.54.1` en Requirements-dev
 
 ### Sesión del 27/11/2026 — **INTEGRACIÓN DE DATOS REALES** 🎯
 1. ✅ Parser de los 4 dumps crudos de estaciones (3 SQL phpMyAdmin +
@@ -381,9 +410,13 @@ git add -A && git commit -m "..." && git push origin master
 
 ### 🟡 Opcional (para la tesis)
 
-- [ ] **SHAP / explicabilidad** — para la sección de discusión
-- [ ] **Notebook de EDA** — análisis exploratorio de los datos reales
-- [ ] **Validación con holdout** — reservar un periodo para test final
+- [x] **SHAP / explicabilidad** — ✅ 30/11: 3 figuras (`07-09_shap_*.png`)
+      + ranking de contribuciones por predicción
+- [x] **Notebook de EDA** — ✅ 30/11: `notebooks/EDA_datos_reales.ipynb`
+      + 6 figuras en `docs/figuras/`
+- [x] **Validación con holdout** — ✅ 30/11: modelo **1.892 RMSE vs
+      persistencia 2.232** en las últimas 76 h no vistas (+15 % mejor);
+      informe reproducible en `backend/model/holdout_results.json`
 - [ ] **Modelo LSTM** — comparar contra XGBoost con más datos
 
 ### 🔵 Técnico

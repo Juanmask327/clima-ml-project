@@ -1,0 +1,46 @@
+{
+  "metodologia": {
+    "dataset": "H:\\doctorado\\estudiar\\trabajo_2025_2026\\clima_ml_project\\backend\\data\\weather_data.csv",
+    "n_total": 381,
+    "n_train": 305,
+    "n_holdout": 76,
+    "holdout_frac": 0.2,
+    "train_rango": [
+      "2023-05-31 09:00:00",
+      "2024-12-29 10:00:00"
+    ],
+    "holdout_rango": [
+      "2024-12-29 10:00:00",
+      "2024-12-31 01:00:00"
+    ],
+    "nota": "Optuna y la selección de arquitectura usaron SOLO el split de train; el holdout se evaluó una única vez"
+  },
+  "arquitectura": "stacking",
+  "xgb_params": {
+    "n_estimators": 781,
+    "max_depth": 7,
+    "learning_rate": 0.13584886325412732,
+    "subsample": 0.7001322017365268,
+    "colsample_bytree": 0.7103198394025564,
+    "reg_alpha": 0.7034750974550076,
+    "reg_lambda": 1.642777518249044
+  },
+  "cv_train": {
+    "rmse_mean": 2.799996697003989,
+    "rmse_std": 1.9172218181885596,
+    "mae_mean": 2.2946189686580327,
+    "mae_std": 1.8803610707257958,
+    "r2_mean": 0.6501359268688905,
+    "r2_std": 0.4210397071270555
+  },
+  "holdout_modelo": {
+    "rmse": 1.8922388469850713,
+    "mae": 0.9599933823107809,
+    "r2": 0.8363844149101372
+  },
+  "holdout_persistencia": {
+    "rmse": 2.2322874541076065,
+    "mae": 1.004464901404302,
+    "r2": 0.7722947738869177
+  }
+}

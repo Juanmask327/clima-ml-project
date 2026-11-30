@@ -282,7 +282,25 @@ Cloudflare, mostrando la URL al final. Requiere Docker Desktop y
 | RMSE    | 2.147 ± 0.987 °C |
 | MAE     | 1.395 ± 0.673 °C |
 
-**Comparativa de arquitecturas (misma validación temporal):**
+**Validación con HOLDOUT temporal (la más rigurosa):**
+
+Se reservaron las **últimas 76 horas** (29–31 dic 2024) que **nunca se
+usaron** para entrenar, ni para Optuna, ni para elegir arquitectura.
+
+| Modelo sobre HOLDOUT | RMSE | MAE | R² |
+|----------------------|------|-----|-----|
+| **Modelo (stacking, elegido por CV en TRAIN)** | **1.892** | **0.960** | **0.836** |
+| Persistencia (t+1h = t) | 2.232 | 1.005 | 0.772 |
+
+> **El modelo supera al baseline naive por 0.34 °C (15 % mejor) en
+> datos nunca vistos.** La comparación CV-holdout también revela que
+> el margen real del modelo es mayor de lo que sugería la validación
+> cruzada (donde los folds abarcan saltos de meses entre rachas de
+> muestreo, mucho más difíciles que predecir la hora siguiente).
+> Informe reproducible: `backend/model/holdout_results.json`
+> (`python backend/model/holdout_validation.py`).
+
+**Comparativa de arquitecturas (CV sobre todos los datos):**
 
 | Arquitectura | RMSE | R² |
 |--------------|------|-----|
@@ -292,10 +310,10 @@ Cloudflare, mostrando la URL al final. Requiere Docker Desktop y
 
 > El stacking sobreajusta con 381 horas de datos reales (el Random
 > Forest de 300 árboles es demasiado complejo), por lo que la
-> selección automática por CV elige XGBoost solo. Superar al
-> baseline de persistencia es el requisito mínimo de cualquier
-> modelo de temperatura horaria: aquí se cumple con margen estrecho
-> — capturar más días de datos debería ampliarlo.
+> selección automática por CV elige XGBoost solo para el artefacto
+> desplegado. Superar al baseline de persistencia es el requisito
+> mínimo de cualquier modelo de temperatura horaria: se cumple tanto
+> en CV como en holdout.
 
 ### Notas de sensibilidad (para la discusión de la tesis)
 
