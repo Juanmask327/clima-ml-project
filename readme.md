@@ -6,7 +6,7 @@ y con interfaz web en HTML + JavaScript puro.
 
 | | |
 |---|---|
-| 🌐 **App pública (temporal — ver nota)** | La genera `.\start_deploy.ps1` (URL nueva en cada sesión) |
+| 🌐 **App pública (PERMANENTE)** | https://clima-ml-api.onrender.com · 24/7 sin tu PC |
 | 📦 **Repositorio** | https://github.com/Juanmask327/clima-ml-project |
 | 📊 **Métricas (CV temporal, datos reales)** | R² 0.826 · RMSE 2.147 °C · MAE 1.395 °C |
 | 🧪 **Tests** | 26/26 (`pytest backend/tests/`) |
@@ -249,16 +249,18 @@ ninguna configuración de URL**.
 
 ### ⚠️ ¿La URL del túnel queda siempre visible?
 
-**NO.** El túnel de Cloudflare es **temporal**:
-- Solo funciona mientras tu PC esté encendido
-- La URL **cambia en cada sesión** (`.\start_deploy.ps1` genera una nueva)
-- Se cae varias veces al día (sin garantía de uptime)
+Ya no hace falta: **el despliegue permanente está en Render** ✅
 
-**Lo permanente hoy** es el **repositorio GitHub**: cualquiera puede
-clonarlo y ejecutarlo. Para una **URL pública fija 24/7** (lo
-recomendado para la defensa) despliega en Render — el botón de arriba,
-~10 minutos con tu cuenta, y queda en `https://clima-ml-api.onrender.com`
-funcionando SIN tu PC.
+```
+https://clima-ml-api.onrender.com    ← PERMANENTE, 24/7, sin tu PC
+```
+
+- Cada `git push` a `master` **re-despliega automáticamente** (Render
+  lee el repo; ~3-4 min por deploy).
+- Plan gratuito: tras 15 min sin visitas la app se duerme; la primera
+  visita tarda ~50 s en despertar. Para un evento/defensa: ábrela
+  unos minutos antes.
+- El túnel de Cloudflare queda como **respaldo** (`.\start_deploy.ps1`).
 
 ### Opción A · Render (gratis, la más simple) ← RECOMENDADA
 

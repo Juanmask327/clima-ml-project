@@ -257,17 +257,13 @@ típicas medidas por la red — no se inventan métricas por zona.
 - **Local:** `uvicorn api.main:app` (desde `backend/`).
 - **Docker:** imagen con modelo embebido + healthcheck; `docker run -p
   8099:8000 clima-ml`.
-- **Público (temporal):** `.\start_deploy.ps1` — contenedor + túnel
-  Cloudflare. **⚠️ La URL cambia en cada sesión y solo vive mientras
-  el PC esté encendido.**
-- **Cloud (URL fija 24/7 — recomendado para la defensa):** `render.yaml`
-  (botón de un clic en el readme), `fly.toml`, `Procfile`, `Dockerfile`,
-  `runtime.txt`. Requiere login del autor en la plataforma elegida.
+- **Producción (PERMANENTE, 30/11/2026):** **https://clima-ml-api.onrender.com**
+  — Render plan Free, región Oregón, auto-despliegue en cada `git push`
+  a `master` (~3-4 min). Se duerme tras 15 min sin visitas (~50 s para
+  despertar en la primera petición).
+- **Respaldo (temporal):** `.\start_deploy.ps1` — contenedor + túnel
+  Cloudflare (URL nueva por sesión, solo con el PC encendido).
 - **CI/CD:** GitHub Actions — tests en cada push + imagen publicada en GHCR.
-
-> **Persistencia:** lo permanente hoy es el repositorio GitHub (código,
-> modelo y datos versionados). La URL pública fija se consigue con el
-> despliegue en Render (~10 min con cuenta gratuita).
 
 ---
 

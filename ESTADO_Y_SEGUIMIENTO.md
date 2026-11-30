@@ -343,35 +343,28 @@ que memorizarla:
 > iniciar sesión en Render / Railway / Fly.io (pendiente, requiere tu
 > login).
 
-### ❓ ¿La web queda SIEMPRE visible o hay que hacer algo?
+### ✅ DESPLIEGUE PERMANENTE EN PRODUCCIÓN (30/11/2026)
 
-**Respuesta corta: NO queda siempre visible con lo que hay hoy.**
+```
+https://clima-ml-api.onrender.com      ← PERMANENTE, 24/7
+```
 
-| Escenario | Qué pasa con la URL pública |
-|-----------|------------------------------|
-| El PC se apaga / reinicia | La URL muere; al volver hay que correr `.\start_deploy.ps1` y **sale una URL nueva** |
-| El túnel se cae (pasa varias veces al día) | La URL muere hasta relanzar el script → URL nueva |
-| Alguien guarda la URL de ayer | Ya no funciona — cada sesión genera otra |
+| Elemento | Valor |
+|----------|-------|
+| Plataforma | Render (plan Free, región Oregón) |
+| Blueprint | `clima-ml-api` (ID `exs-dc6vak7lot8c73chog10`, servicio `srv-dc6vbbmk1f9s73dntrj0`) |
+| Repo conectado | `Juanmask327/clima-ml-project` · rama `master` · auto-deploy en cada push |
+| Build | `pip install -r Requirements.txt` (~3-4 min) |
+| Arranque | `uvicorn api.main:app --app-dir backend --port $PORT` |
+| Healthcheck | `/health` |
+| Verificado | `/health` ok · `/` 200 · `/model/info` modo=real arch=xgb · `/predict` 21.9°C · `/mapa/` 200 · navegador: 5 pestañas, 0 errores |
 
-**Lo que sí queda siempre:**
-- El **repositorio GitHub** (permanente): código, modelo, datos, docs,
-  presentación — cualquiera puede clonarlo y correrlo.
-- La **app local**: mientras el PC esté encendido, `uvicorn` sirve
-  `http://localhost:8000/`.
-
-**Para URL permanente (recomendado para la defensa de la tesis):**
-
-1. **Render (gratis, ~10 min)**: crea cuenta en render.com →
-   "New" → "Blueprint" → conecta el repo `Juanmask327/clima-ml-project` →
-   Render lee `render.yaml` solo → URL fija tipo
-   `https://clima-ml-api.onrender.com` que funciona 24/7 sin tu PC.
-   *Nota: el plan gratis duerme tras 15 min sin visitas (la primera
-   carga tarda ~1 min en despertar).*
-2. **Fly.io / Railway**: `fly deploy` o `railway up` (configs ya listas).
-3. **Túnel con nombre de Cloudflare**: requiere cuenta + dominio propio.
-
-**Todo esto ya está preparado en el repo** — solo falta TU login en
-la plataforma elegida (no lo puedo hacer yo).
+> **Auto-deploy:** cada `git push` a master hace que Render re-despliegue
+> solo (~3-4 min). El túnel de Cloudflare queda como respaldo
+> (`.\start_deploy.ps1`).
+>
+> **Plan Free:** la app se duerme tras 15 min sin visitas; la primera
+> visita tarda ~50 s en despertar. Para defensa/evento: abrir antes.
 
 ---
 
