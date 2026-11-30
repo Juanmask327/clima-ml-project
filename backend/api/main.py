@@ -401,6 +401,9 @@ if FRONTEND_DIR.exists():
     app.mount("/js",  StaticFiles(directory=str(FRONTEND_DIR / 'js'),  check_dir=False), name="js")
     app.mount("/css", StaticFiles(directory=str(FRONTEND_DIR / 'css'), check_dir=False), name="css")
     app.mount("/ui",  StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend-ui")
+    # Mapa geoespacial de micro-zonas (integrado a la API: /mapa/)
+    app.mount("/mapa", StaticFiles(directory=str(FRONTEND_DIR / 'mapa'), html=True),
+              name="mapa")
 
     @app.get("/", include_in_schema=False)
     def frontend_root():

@@ -1,0 +1,322 @@
+/* ============================================================
+   MICRO-ZONAS CLIMÁTICAS · BOGOTÁ
+   styles.css — Hoja de estilos principal
+   ============================================================ */
+
+/* --- Reset ------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* --- Paleta de colores ------------------------------------- */
+:root {
+  /* Azul */
+  --blue-50:  #E6F1FB; --blue-100: #B5D4F4; --blue-600: #185FA5; --blue-800: #0C447C;
+  /* Teal */
+  --teal-50:  #E1F5EE; --teal-600: #0F6E56; --teal-800: #085041;
+  /* Coral */
+  --coral-50: #FAECE7; --coral-600:#D85A30; --coral-700: #993C1D; --coral-800: #712B13;
+  /* Amber */
+  --amber-50: #FAEEDA; --amber-600:#BA7517; --amber-700: #854F0B; --amber-800: #633806;
+  /* Purple */
+  --purple-50:#EEEDFE; --purple-600:#534AB7;
+  /* Teal verde */
+  --green-600:#1D9E75; --green-800:#085041;
+
+  /* Neutrales */
+  --bg:           #f7f7f5;
+  --bg-card:      #ffffff;
+  --bg-secondary: #f2f1ee;
+  --text-primary: #1a1a18;
+  --text-secondary:#5f5e5a;
+  --border:       rgba(0,0,0,0.10);
+  --border-md:    rgba(0,0,0,0.18);
+
+  /* Tipografía */
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', monospace;
+
+  /* Radios */
+  --r-sm: 6px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:           #1a1a18;
+    --bg-card:      #222220;
+    --bg-secondary: #2a2a28;
+    --text-primary: #f0efe8;
+    --text-secondary:#b4b2a9;
+    --border:       rgba(255,255,255,0.10);
+    --border-md:    rgba(255,255,255,0.18);
+  }
+}
+
+/* --- Base -------------------------------------------------- */
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* --- Header ------------------------------------------------ */
+.site-header {
+  background: var(--bg-card);
+  border-bottom: 0.5px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 16px;
+  flex-wrap: wrap;
+}
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+  width: 38px; height: 38px; border-radius: var(--r-md);
+  background: var(--blue-50); color: var(--blue-600);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.brand-title { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+.brand-sub   { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+.header-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* --- Badges ------------------------------------------------ */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 20px;
+}
+.badge i { font-size: 13px; }
+.badge-blue { background: var(--blue-50);  color: var(--blue-800); }
+.badge-gray { background: var(--bg-secondary); color: var(--text-secondary); border: 0.5px solid var(--border); }
+
+/* --- Main layout ------------------------------------------- */
+.main-layout {
+  max-width: 1280px; margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* --- Métricas ---------------------------------------------- */
+.metrics-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.metric-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+}
+.metric-val { font-size: 22px; font-weight: 500; line-height: 1.2; }
+.metric-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+
+/* --- Content grid ------------------------------------------ */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* --- Map section ------------------------------------------- */
+.map-section {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 0.5px solid var(--border);
+  flex-wrap: wrap; gap: 6px;
+}
+.section-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.coord-info    { font-size: 11px; color: var(--text-secondary); }
+
+.map-wrap { width: 100%; }
+.map-wrap svg { width: 100%; height: auto; display: block; }
+
+.map-legend {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  padding: 10px 16px;
+  border-top: 0.5px solid var(--border);
+}
+.leg-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-secondary);
+}
+.leg-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%; flex-shrink: 0;
+}
+
+/* --- Side panel -------------------------------------------- */
+.side-panel {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+
+/* --- Tabs -------------------------------------------------- */
+.tab-row {
+  display: flex; gap: 0;
+  border-bottom: 0.5px solid var(--border);
+  padding: 10px 12px 0;
+  gap: 4px;
+}
+.tab-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border: 0.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  font-family: var(--font);
+}
+.tab-btn:hover { background: var(--bg-secondary); color: var(--text-primary); }
+.tab-btn.active {
+  background: var(--bg);
+  color: var(--text-primary);
+  border-color: var(--border);
+  border-bottom-color: var(--bg);
+  font-weight: 500;
+}
+.tab-content { padding: 12px; }
+
+/* --- Zone list --------------------------------------------- */
+.zone-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.zone-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  border: 0.5px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.zone-item:hover  { background: var(--bg-secondary); }
+.zone-item.active { border-color: var(--active-color, #185FA5); border-width: 1.5px; }
+.zi-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.zi-info { flex: 1; }
+.zi-name  { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.zi-coord { font-size: 10px; color: var(--text-secondary); font-family: var(--font-mono); margin-top: 1px; }
+.zi-temp  { font-size: 15px; font-weight: 500; }
+.zi-conf  { font-size: 10px; color: var(--text-secondary); text-align: right; margin-top: 1px; }
+
+/* --- Detail box -------------------------------------------- */
+.detail-box {
+  background: var(--bg-secondary);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+.detail-title {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+.det-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* --- Bars -------------------------------------------------- */
+.bar-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 6px;
+}
+.bar-label {
+  font-size: 11px; color: var(--text-secondary);
+  width: 110px; flex-shrink: 0;
+}
+.bar-track {
+  flex: 1; height: 6px;
+  background: var(--border); border-radius: 3px; overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.bar-val  { font-size: 11px; font-weight: 500; color: var(--text-primary); width: 36px; text-align: right; flex-shrink: 0; }
+
+/* --- Zone selector (forecast) ------------------------------ */
+.zone-selector {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6px; margin-bottom: 10px;
+}
+.zsel {
+  display: flex; align-items: center; gap: 7px;
+  padding: 8px 10px; border-radius: var(--r-md);
+  border: 0.5px solid var(--border);
+  cursor: pointer; transition: all 0.15s;
+  background: transparent;
+  font-family: var(--font);
+}
+.zsel:hover { background: var(--bg-secondary); }
+.zsel.active { border-width: 1.5px; }
+.zsel-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.zsel-name { font-size: 12px; color: var(--text-primary); }
+.zsel-temp { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+
+/* --- Forecast strip ---------------------------------------- */
+.forecast-strip {
+  display: flex; gap: 5px; overflow-x: auto;
+  padding-bottom: 6px; margin-bottom: 10px;
+}
+.fd {
+  flex: 0 0 66px; text-align: center;
+  background: var(--bg-secondary);
+  border-radius: var(--r-md); padding: 8px 4px;
+}
+.fd-day { font-size: 10px; color: var(--text-secondary); margin-bottom: 3px; }
+.fd-ico { font-size: 18px; margin: 2px 0; }
+.fd-hi  { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.fd-lo  { font-size: 10px; color: var(--text-secondary); }
+.fd-rain { font-size: 9px; color: #185FA5; margin-top: 3px; opacity: 0.85; }
+
+.chart-wrap { position: relative; height: 160px; }
+.chart-wrap canvas { width: 100% !important; }
+
+/* --- Model tab --------------------------------------------- */
+.model-section    { margin-bottom: 14px; }
+.model-block-title{ font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+.model-info-box {
+  background: var(--bg-secondary);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  font-size: 11px; color: var(--text-secondary);
+  display: flex; gap: 7px; align-items: flex-start;
+  line-height: 1.6;
+}
+.model-info-box i { flex-shrink: 0; margin-top: 1px; font-size: 14px; }
+
+/* --- Footer ------------------------------------------------ */
+.site-footer {
+  border-top: 0.5px solid var(--border);
+  margin-top: 2rem;
+  background: var(--bg-card);
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  font-size: 12px; color: var(--text-secondary);
+}
+
+/* --- Responsive -------------------------------------------- */
+@media (max-width: 1024px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .metrics-bar  { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .metrics-bar  { grid-template-columns: repeat(2, 1fr); }
+  .header-meta  { display: none; }
+  .main-layout  { padding: 1rem; }
+  .zone-selector{ grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .metrics-bar  { grid-template-columns: 1fr; }
+}
