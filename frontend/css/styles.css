@@ -150,6 +150,27 @@ input[type=range] {
   cursor: pointer;
 }
 
+/* --- Colores semánticos por variable -------------------------
+   Cada sensor del BME280 tiene su color: se distinguen de un
+   vistazo y coinciden con la paleta del resto de la app. */
+.input-row { border-left: 3px solid transparent; }
+
+.input-temp { --var-color: #D85A30; }   /* coral: temperatura  */
+.input-hum  { --var-color: #1D9E75; }   /* teal: humedad      */
+.input-pres { --var-color: #BA7517; }   /* ámbar: presión     */
+
+.input-temp, .input-hum, .input-pres {
+  border-left-color: var(--var-color);
+}
+.input-temp .val, .input-hum .val, .input-pres .val {
+  color: var(--var-color);
+}
+.input-temp input[type=range],
+.input-hum input[type=range],
+.input-pres input[type=range] {
+  accent-color: var(--var-color);
+}
+
 /* --- Feature importance bars ------------------------------- */
 .feature-item {
   background: var(--color-bg-secondary);

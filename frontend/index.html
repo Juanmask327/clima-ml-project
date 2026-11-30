@@ -9,8 +9,8 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
 
-  <!-- Estilos del proyecto (v=30.4: bump al cambiar assets) -->
-  <link rel="stylesheet" href="/css/styles.css?v=30.4" />
+  <!-- Estilos del proyecto (v=31.1: bump al cambiar assets) -->
+  <link rel="stylesheet" href="/css/styles.css?v=31.1" />
 </head>
 <body>
 <div class="app">
@@ -81,7 +81,7 @@
     <div class="section-title" data-i18n="st_variables">Variables de entrada (features)</div>
     <div class="feature-grid" style="margin-bottom:1rem;">
 
-      <div class="card input-row">
+      <div class="card input-row input-temp">
         <label><span data-i18n="lbl_temp">Temperatura actual (°C)</span>
           <span class="val" id="v-temp">18°C</span>
         </label>
@@ -89,7 +89,7 @@
                oninput="upd('v-temp',this.value,'°C');predict()">
       </div>
 
-      <div class="card input-row">
+      <div class="card input-row input-hum">
         <label><span data-i18n="lbl_hum">Humedad relativa (%)</span>
           <span class="val" id="v-hum">65%</span>
         </label>
@@ -97,7 +97,7 @@
                oninput="upd('v-hum',this.value,'%');predict()">
       </div>
 
-      <div class="card input-row">
+      <div class="card input-row input-pres">
         <label><span data-i18n="lbl_pres">Presión atm. (hPa)</span>
           <span class="val" id="v-pres">750</span>
         </label>
