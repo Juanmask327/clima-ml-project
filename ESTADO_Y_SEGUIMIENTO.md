@@ -1,7 +1,7 @@
 # 📋 Registro de trabajo · Predicción Climática ML
 
-> **Última actualización:** 30/11/2026 (fin de sesión)
-> **Estado general:** ✅ Bilingüe ES/EN · tema claro/oscuro · modelo real · 30/30 tests · mapa + presentación + docs de tesis
+> **Última actualización:** 30/11/2026 — CIERRE DE SESIÓN 🏁
+> **Estado general:** 🚀 **EN PRODUCCIÓN PERMANENTE** `https://clima-ml-api.onrender.com` · bilingüe ES/EN · modelo real · 30/30 tests · mapa + presentación + docs de tesis
 
 ---
 
@@ -219,6 +219,16 @@ a que el canvas tenga tamaño real (`whenCanvasReady()`).
    + fix: importancias reales desde el arranque en la pestaña
    Predicción (antes quedaba la cuadrícula sintética vieja)
 10. ✅ `python-pptx==1.0.2` en Requirements-dev
+11. ✅ **🚀 DESPLIEGUE PERMANENTE EN PRODUCCIÓN: `https://clima-ml-api.onrender.com`**
+    — Render (plan Free, Oregón) conectado al repo con auto-despliegue
+    en cada push (~3-4 min); verificado end-to-end desde internet:
+    modelo real, app completa, mapa; funciona 24/7 sin el PC.
+    El túnel de Cloudflare queda como respaldo. ⚠️ Plan Free: duerme
+    tras 15 min sin visitas (~50 s para despertar) — abrir antes de
+    una defensa.
+12. ✅ Colores semánticos por variable de entrada (temp coral /
+    humedad teal / presión ámbar) en borde, valor y slider —
+    verificados en claro y oscuro; auto-desplegados a Render
 
 ### Sesión del 27/11/2026 — **INTEGRACIÓN DE DATOS REALES** 🎯
 1. ✅ Parser de los 4 dumps crudos de estaciones (3 SQL phpMyAdmin +
@@ -451,15 +461,23 @@ git add -A && git commit -m "..." && git push origin master
 - [x] **Comparar modelos con el mismo CV** — XGBoost vs stacking vs
       persistencia (XGB gana: 2.147 < 2.154 < 2.622)
 - [x] **Métricas reales en readme y frontend**
+- [x] **SHAP / explicabilidad** — 3 figuras (`07-09_shap_*.png`)
+- [x] **Notebook de EDA** — `notebooks/EDA_datos_reales.ipynb` + 6 figuras
+- [x] **Validación con holdout** — 1.892 vs persistencia 2.232 (+15 %)
+- [x] **Mapa geoespacial de la tesis integrado** (5ª pestaña, honestidad
+      científica)
+- [x] **DOCUMENTACION.md + presentación de tesis** (15 diapositivas)
+- [x] **Tema claro/oscuro con memoria + interfaz bilingüe ES/EN**
+- [x] **🚀 URL permanente** — `https://clima-ml-api.onrender.com`
+      (Render, auto-despliegue en cada push) ← CIERRE DEL 30/11
 
 ### 🔴 Requiere tu intervención
 
-- [ ] **URL permanente** — iniciar sesión en Render / Railway / Fly.io
-      (necesito tu contraseña o un `FLY_API_TOKEN` / `RENDER_API_KEY`).
-      El repo ya está listo para despliegue con un clic.
 - [ ] **Capturar más días de datos** — el margen sobre el baseline de
-      persistencia es estrecho (2.147 vs 2.154) por la cobertura de
+      persistencia es estrecho (2.147 vs 2.154 en CV) por la cobertura de
       solo 17 días. Más días de muestreo continuo lo ampliarían.
+      *(Flujo listo: dumps en `backend/data/` → `.\actualizar_datos.ps1`
+      → push → Render se actualiza solo.)*
 
 ### 🟡 Opcional (para la tesis)
 
@@ -483,7 +501,23 @@ git add -A && git commit -m "..." && git push origin master
 ## 10. Historial de commits
 
 ```
-905bf69  Notas de sensibilidad del modelo real (ciclo horario vs umbral de presion)
+1daf6d7  Color semantico por variable de entrada (temperatura/humedad/presion)
+16e6fd8  DESPLEGADO EN PRODUCCION PERMANENTE: clima-ml-api.onrender.com
+51a06e0  Documentacion al cierre: persistencia del despliegue explicada
+2bdfe51  Interfaz bilingue ES/EN con boton de idioma y memoria
+c8059aa  Boton de tema claro/oscuro con memoria (localStorage)
+a870f17  Documentacion tecnica completa + presentacion de tesis (15 diapositivas)
+534b290  Mapa integrado como 5a pestana del prototipo
+6432dfa  Mapa geoespacial de micro-zonas integrado a la API real (/mapa/)
+18ed6c2  Pestana 'El prototipo': explicacion y aplicabilidad real en la web
+e3e43f3  Badge de estado clicable: panel de diagnostico en vivo de la API
+577df51  Flujo de nuevos datos de estaciones: un solo comando + deduplicacion
+ef62f4a  Holdout temporal: el modelo supera al naive por 15% en datos no vistos
+3becff4  shap en Requirements-dev
+3f24175  SHAP: explicabilidad del modelo real (3 figuras + script)
+a96547a  EDA de los datos reales: 6 figuras + notebook reproducible
+f312c8f  Registro de avances al cierre de la sesion del 27/11
+905bf69  Notas de sensibilidad del modelo real
 93da56a  Modelo entrenado con DATOS REALES de las estaciones BME280
 ed68749  Nueva URL del tunel tras reinicio del equipo
 9c8a280  Documento de estado y seguimiento para continuar el trabajo
@@ -491,7 +525,7 @@ ed68749  Nueva URL del tunel tras reinicio del equipo
 3f23c76  Fix GHCR: la imagen debe ir en minusculas
 291a5e9  Script de despliegue local + documentacion de la URL publica
 7e211b4  Requirements separadas (prod/dev) + CI/CD en GitHub Actions
-5a5545c  Fix HTML mal formado: las pestañas forecast y model estaban anidadas
+5a5545c  Fix HTML mal formado: las pestanas forecast y model estaban anidadas
 8a3fd59  Fix frontend para despliegue en la nube + configs de despliegue
 05b948e  Fix ML, frontend conectado a la API, tests y limpieza del repo
 11f9b6c  El primer commit del sitio web, predicción del clima en micro-zonas
@@ -501,7 +535,9 @@ ed68749  Nueva URL del tunel tras reinicio del equipo
 - `11f9b6c` → proyecto original (sintético, backend+frontend sueltos)
 - `8a3fd59` → desplegable en la nube (fix `API_BASE_URL`)
 - `5a5545c` → las 3 pestañas funcionan (fix HTML)
-- `93da56a` → **el modelo aprende de tus estaciones reales**
+- `93da56a` → el modelo aprende de tus estaciones reales
+- `ef62f4a` → el número de la tesis: +15 % sobre el naive en holdout
+- `16e6fd8` → **producción permanente 24/7 (Render)**
 
 ---
 
